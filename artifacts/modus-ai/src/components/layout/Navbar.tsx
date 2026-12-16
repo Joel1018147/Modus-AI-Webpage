@@ -122,15 +122,19 @@ function LangDropdown({ mobile, lang, setLang, langOpen, setLangOpen }: LangDrop
   return (
     <div ref={ref} className="relative">
       <button
+        type="button"
         onClick={() => setLangOpen((o) => !o)}
+        aria-haspopup="true"
+        aria-expanded={langOpen}
+        aria-label={`${currentLang.label} ${currentLang.native}`}
         className={cn(
-          "flex items-center gap-1.5 rounded-full border border-white/20 font-bold text-white/80 hover:border-primary hover:text-primary transition-all",
-          mobile ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-xs tracking-wider"
+          "flex items-center gap-1.5 rounded-lg border border-umber/20 bg-white/50 font-semibold text-foreground hover:border-umber/50 hover:bg-white/90 transition-colors",
+          mobile ? "min-h-11 px-3 text-xs" : "px-3 py-2 text-xs tracking-wider"
         )}
         data-testid={mobile ? "lang-toggle-mobile" : "lang-toggle"}
       >
-        <span className="text-primary">{currentLang.label}</span>
-        <ChevronDown className={cn("w-3 h-3 transition-transform", langOpen && "rotate-180")} />
+        <span>{currentLang.label}</span>
+        <ChevronDown aria-hidden="true" className={cn("w-3 h-3 text-muted-foreground transition-transform", langOpen && "rotate-180")} />
       </button>
       <AnimatePresence>
         {langOpen && (
@@ -139,7 +143,7 @@ function LangDropdown({ mobile, lang, setLang, langOpen, setLangOpen }: LangDrop
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 mt-2 w-44 rounded-lg bg-card border border-primary/30 shadow-xl shadow-black/40 overflow-hidden z-50"
+            className="absolute end-0 mt-2 w-48 rounded-xl bg-card border border-border shadow-xl overflow-hidden z-50 p-1"
           >
             {LANGUAGES.map((l) => (
               <button
@@ -150,16 +154,16 @@ function LangDropdown({ mobile, lang, setLang, langOpen, setLangOpen }: LangDrop
                   setLangOpen(false);
                 }}
                 className={cn(
-                  "w-full flex items-center justify-between px-3 py-2 text-sm text-left transition-colors",
+                  "w-full flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-start transition-colors",
                   l.code === lang
-                    ? "bg-primary/10 text-primary"
-                    : "text-foreground/80 hover:bg-primary/5 hover:text-primary"
+                    ? "bg-muted text-primary"
+                    : "text-foreground hover:bg-muted/70"
                 )}
                 data-testid={`lang-option-${l.code}`}
               >
                 <span className="flex items-center gap-2">
                   <span className="font-bold w-7">{l.label}</span>
-                  <span className={cn("text-xs opacity-80", l.rtl && "font-arabic")}>{l.native}</span>
+                  <span className={cn("text-xs text-muted-foreground", l.rtl && "font-arabic")}>{l.native}</span>
                 </span>
                 {l.code === lang && <Check className="w-3.5 h-3.5" />}
               </button>
@@ -202,95 +206,102 @@ export function Navbar() {
   const { links: navLinks, cta: ctaLabel } = NAV_LINKS[lang];
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b",
-        isScrolled
-          ? "bg-background/85 backdrop-blur-md border-primary/20 py-3"
-          : "bg-transparent border-transparent py-4"
-      )}
-    >
-      <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
-        <Link href="/" className="flex items-center group">
-          <img
-            src={modusLogo}
-            alt="Modus AI Associates Logo"
-            width={728}
-            height={335}
-            className="h-10 w-auto object-contain transition-all duration-300 group-hover:opacity-85 group-hover:drop-shadow-[0_0_12px_rgba(212,158,46,0.6)]"
-          />
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <a
-              key={link.hash}
-              href={`/details#${link.hash}`}
-              onClick={(e) => handleNavClick(e, link.hash)}
-              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200"
-              data-testid={`nav-link-${link.hash}`}
-            >
-              {link.label}
-            </a>
-          ))}
-
-          <LangDropdown lang={lang} setLang={setLang} langOpen={langOpen} setLangOpen={setLangOpen} />
-
-          <a
-            href="/details#get-started"
-            onClick={(e) => handleNavClick(e, "get-started")}
-            className="relative px-6 py-2 rounded-md bg-primary/10 text-primary font-medium border border-primary/50 hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:shadow-[0_0_20px_rgba(212,158,46,0.55)]"
-            data-testid="nav-cta-get-started"
-          >
-            {ctaLabel}
-          </a>
-        </nav>
-
-        {/* Mobile: language dropdown + hamburger */}
-        <div className="lg:hidden flex items-center gap-3">
-          <LangDropdown mobile lang={lang} setLang={setLang} langOpen={langOpen} setLangOpen={setLangOpen} />
-          <button
-            className="text-foreground p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            data-testid="button-mobile-menu"
-          >
-            {isMobileMenuOpen ? <X /> : <Menu />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Nav */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-background border-b border-primary/20 overflow-hidden"
-          >
-            <div className="flex flex-col p-4 gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.hash}
-                  href={`/details#${link.hash}`}
-                  onClick={(e) => handleNavClick(e, link.hash)}
-                  className="text-lg font-medium text-muted-foreground hover:text-primary p-2"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <a
-                href="/details#get-started"
-                onClick={(e) => handleNavClick(e, "get-started")}
-                className="text-center mt-4 px-6 py-3 rounded-md bg-primary text-primary-foreground font-bold shadow-[0_0_15px_rgba(212,158,46,0.4)]"
-              >
-                {ctaLabel}
-              </a>
-            </div>
-          </motion.div>
+    <header className="fixed top-0 inset-x-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
+      {/* A floating pane of glass: translucent from the first pixel, a little
+          more solid once the page has scrolled under it. */}
+      <div
+        className={cn(
+          "glass mx-auto max-w-[1360px] rounded-2xl transition-shadow duration-300",
+          isMobileMenuOpen && "glass-solid",
+          !isScrolled && "shadow-none"
         )}
-      </AnimatePresence>
+      >
+        <div className="flex items-center justify-between gap-4 px-4 py-2.5 md:px-6">
+          <Link href="/" className="flex shrink-0 items-center rounded-md" aria-label="Modus AI Associates">
+            <img
+              src={modusLogo}
+              alt="Modus AI Associates Logo"
+              width={1497}
+              height={234}
+              className="h-6 w-auto object-contain md:h-7"
+            />
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden xl:flex items-center gap-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.hash}
+                href={`/details#${link.hash}`}
+                onClick={(e) => handleNavClick(e, link.hash)}
+                className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 hover:bg-umber/[0.06] hover:text-foreground transition-colors duration-200"
+                data-testid={`nav-link-${link.hash}`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden xl:flex items-center gap-3">
+            <LangDropdown lang={lang} setLang={setLang} langOpen={langOpen} setLangOpen={setLangOpen} />
+            <a
+              href="/details#get-started"
+              onClick={(e) => handleNavClick(e, "get-started")}
+              className="btn btn-md btn-primary whitespace-nowrap"
+              data-testid="nav-cta-get-started"
+            >
+              {ctaLabel}
+            </a>
+          </div>
+
+          {/* Mobile: language dropdown + hamburger */}
+          <div className="xl:hidden flex items-center gap-2">
+            <LangDropdown mobile lang={lang} setLang={setLang} langOpen={langOpen} setLangOpen={setLangOpen} />
+            <button
+              type="button"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground hover:bg-umber/[0.06] transition-colors"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Menu"
+              aria-expanded={isMobileMenuOpen}
+              data-testid="button-mobile-menu"
+            >
+              {isMobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Nav */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="xl:hidden overflow-hidden border-t border-umber/10"
+            >
+              <div className="flex max-h-[calc(100dvh-7rem)] flex-col gap-1 overflow-y-auto p-3">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.hash}
+                    href={`/details#${link.hash}`}
+                    onClick={(e) => handleNavClick(e, link.hash)}
+                    className="rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-umber/[0.06]"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+                <a
+                  href="/details#get-started"
+                  onClick={(e) => handleNavClick(e, "get-started")}
+                  className="btn btn-lg btn-primary mt-2"
+                >
+                  {ctaLabel}
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   );
 }

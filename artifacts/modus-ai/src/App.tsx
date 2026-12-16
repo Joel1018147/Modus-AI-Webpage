@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
@@ -39,6 +40,8 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <LanguageProvider>
+          {/* Every animation on the site honours the visitor's reduced-motion setting. */}
+          <MotionConfig reducedMotion="user">
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <Router />
             {/* One footer for every route. It carries the legal identity of the
@@ -46,6 +49,7 @@ function App() {
                 be a page where the entity is unnamed. */}
             <Footer />
           </WouterRouter>
+          </MotionConfig>
           <Toaster />
           <TikTokDebugPanel />
         </LanguageProvider>

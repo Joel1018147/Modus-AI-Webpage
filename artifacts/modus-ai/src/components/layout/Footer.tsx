@@ -86,13 +86,14 @@ export function Footer() {
 
   return (
     <footer
-      className="border-t border-white/10 bg-background py-12"
+      className="border-t border-border bg-sand/60 py-14"
       data-testid="site-footer"
     >
       <div className="container mx-auto px-4 md:px-8">
         <div className="grid gap-8 md:grid-cols-3 text-sm text-muted-foreground">
           <div>
-            <div className="font-display font-bold text-white mb-2">
+            <img src={`${import.meta.env.BASE_URL}modus-logo.png`} alt="" width={1497} height={234} loading="lazy" className="mb-4 h-6 w-auto" />
+            <div className="font-display font-semibold text-foreground mb-2">
               Modus AI Associates
             </div>
             <div data-testid="footer-registration">
@@ -101,17 +102,17 @@ export function Footer() {
           </div>
 
           <div>
-            <div className="text-white/80 mb-2">{t.registeredAddress}</div>
+            <div className="eyebrow mb-3">{t.registeredAddress}</div>
             <address className="not-italic" data-testid="footer-address">
               {ADDRESS}
             </address>
           </div>
 
           <div>
-            <div className="text-white/80 mb-2">{t.contact}</div>
+            <div className="eyebrow mb-3">{t.contact}</div>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="text-primary hover:underline"
+              className="font-medium text-primary underline-offset-4 hover:underline"
               data-testid="footer-email"
             >
               {CONTACT_EMAIL}
@@ -121,7 +122,7 @@ export function Footer() {
                 href={PRIVACY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline"
+                className="font-medium text-primary underline-offset-4 hover:underline"
                 data-testid="footer-privacy"
               >
                 {t.privacy}
@@ -130,7 +131,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/5 text-xs text-muted-foreground">
+        <div className="mt-10 pt-6 border-t border-border text-xs text-muted-foreground">
           © 2025–2026 Modus AI Associates. {t.rights}
         </div>
       </div>

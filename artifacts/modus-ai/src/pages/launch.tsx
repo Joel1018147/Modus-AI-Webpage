@@ -80,20 +80,15 @@ export default function Launch() {
       <Navbar />
 
       {/* ── Hero ── */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={ceremonyImageSrc()}
-            alt={li.imageAlt}
-            title={li.imageTitle}
-            width={CEREMONY_IMAGE_W}
-            height={CEREMONY_IMAGE_H}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/88 to-background" />
+      <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 overflow-hidden">
+        {/* The ribbon-cutting photograph used to sit here under a dark wash. In
+            bright mode it is shown whole, in the gallery below; the hero keeps
+            to light and a grid. */}
+        <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
+          <div className="absolute inset-0 bg-[linear-gradient(170deg,#ffffff_0%,#fcfaf7_40%,#f1ede7_100%)]" />
+          <div className="aurora aurora-a top-[-20%] end-[-6%] h-[50vw] w-[50vw] max-h-[700px] max-w-[700px]" />
+          <div className="absolute inset-0 bg-grid mask-radial" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
         </div>
 
         <div className="container relative z-10 mx-auto px-4 md:px-8">
@@ -124,14 +119,14 @@ export default function Launch() {
             variants={fadeUp}
             className="max-w-4xl mx-auto text-center"
           >
-            <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium tracking-wide">
+            <div className="mb-6 inline-flex items-center gap-2 eyebrow">
               <Award className="w-4 h-4" />
               {p.breadcrumbCurrent}
             </div>
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight text-white mb-5">
+            <h1 className="text-3xl md:text-5xl lg:text-[3.5rem] font-display font-semibold leading-[1.1] text-foreground mb-5">
               {p.title}
             </h1>
-            <p className="text-primary/90 text-lg md:text-xl font-medium mb-5">
+            <p className="text-secondary text-lg md:text-xl font-medium mb-5">
               {p.subtitle}
             </p>
             <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mx-auto">
@@ -143,7 +138,7 @@ export default function Launch() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="mt-10 rounded-3xl overflow-hidden border border-primary/20 bg-black shadow-2xl"
+              className="mt-10 rounded-2xl overflow-hidden surface p-2 shadow-xl"
             >
               <video
                 key={lang}
@@ -153,7 +148,7 @@ export default function Launch() {
                 playsInline
                 preload="metadata"
                 aria-label={li.imageTitle}
-                className="w-full h-auto aspect-video bg-black"
+                className="w-full h-auto aspect-video rounded-xl bg-ink"
                 data-testid="launch-hero-video"
               >
                 {li.imageAlt}
@@ -171,7 +166,7 @@ export default function Launch() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="rounded-3xl overflow-hidden border border-primary/20 bg-card shadow-2xl m-0"
+            className="rounded-2xl overflow-hidden border border-bronze/40 bg-card shadow-2xl m-0"
           >
             <img
               src={launchFeatureImageSrc()}
@@ -183,7 +178,7 @@ export default function Launch() {
               decoding="async"
               className="w-full h-auto object-cover"
             />
-            <figcaption className="px-6 py-4 text-center text-sm md:text-base text-muted-foreground border-t border-primary/20 bg-gradient-to-b from-primary/5 to-transparent">
+            <figcaption className="px-6 py-4 text-center text-sm md:text-base text-muted-foreground border-t border-bronze/40 bg-card">
               {li.imageCaption}
             </figcaption>
           </motion.figure>
@@ -200,8 +195,8 @@ export default function Launch() {
             variants={fadeUp}
           >
             <div className="flex items-center gap-3 mb-5">
-              <span className="h-1 w-10 bg-primary rounded-full" />
-              <h2 className="text-2xl md:text-3xl font-display font-bold text-white">
+              <span className="h-px w-10 bg-bronze" />
+              <h2 className="text-2xl md:text-3xl font-display font-semibold text-foreground">
                 {p.overviewTitle}
               </h2>
             </div>
@@ -213,9 +208,9 @@ export default function Launch() {
       </section>
 
       {/* ── Highlights ── */}
-      <section className="py-16 md:py-20 bg-card border-y border-white/5">
+      <section className="band relative py-16 md:py-20 border-y border-border">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-8">
+          <h2 className="text-2xl md:text-3xl font-display font-semibold text-foreground mb-8">
             {p.highlightsTitle}
           </h2>
           <ul className="grid sm:grid-cols-2 gap-4">
@@ -226,7 +221,7 @@ export default function Launch() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="flex items-start gap-3 p-5 rounded-xl bg-background border border-white/5"
+                className="flex items-start gap-3 p-5 rounded-xl bg-background border border-border"
               >
                 <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
                 <span className="text-muted-foreground">{item}</span>
@@ -239,24 +234,26 @@ export default function Launch() {
       {/* ── Gallery ── */}
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4 md:px-8">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-8">
+          <h2 className="text-2xl md:text-3xl font-display font-semibold text-foreground mb-8">
             {p.galleryTitle}
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <figure className="rounded-2xl overflow-hidden border border-white/10 bg-card m-0">
+            <figure className="rounded-2xl overflow-hidden border border-border bg-card m-0">
               <img
                 src={ceremonyImageSrc()}
                 alt={li.imageAlt}
                 title={li.imageTitle}
+                width={CEREMONY_IMAGE_W}
+                height={CEREMONY_IMAGE_H}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-auto object-cover"
               />
-              <figcaption className="px-4 py-3 text-sm text-muted-foreground border-t border-white/10">
+              <figcaption className="px-4 py-3 text-sm text-muted-foreground border-t border-border">
                 {li.imageCaption}
               </figcaption>
             </figure>
-            <figure className="rounded-2xl overflow-hidden border border-white/10 bg-card m-0">
+            <figure className="rounded-2xl overflow-hidden border border-border bg-card m-0">
               <img
                 src={signingImageSrc()}
                 alt={li.signingAlt}
@@ -265,7 +262,7 @@ export default function Launch() {
                 decoding="async"
                 className="w-full h-auto object-cover"
               />
-              <figcaption className="px-4 py-3 text-sm text-muted-foreground border-t border-white/10">
+              <figcaption className="px-4 py-3 text-sm text-muted-foreground border-t border-border">
                 {li.signingCaption}
               </figcaption>
             </figure>
@@ -274,11 +271,11 @@ export default function Launch() {
       </section>
 
       {/* ── Partnership significance ── */}
-      <section className="py-16 md:py-20 bg-card border-y border-white/5">
+      <section className="band relative py-16 md:py-20 border-y border-border">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl">
           <div className="flex items-center gap-3 mb-5">
-            <span className="h-1 w-10 bg-primary rounded-full" />
-            <h2 className="text-2xl md:text-3xl font-display font-bold text-white">
+            <span className="h-px w-10 bg-bronze" />
+            <h2 className="text-2xl md:text-3xl font-display font-semibold text-foreground">
               {p.partnershipTitle}
             </h2>
           </div>
@@ -292,8 +289,8 @@ export default function Launch() {
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl">
           <div className="flex items-center gap-3 mb-5">
-            <span className="h-1 w-10 bg-primary rounded-full" />
-            <h2 className="text-2xl md:text-3xl font-display font-bold text-white">
+            <span className="h-px w-10 bg-bronze" />
+            <h2 className="text-2xl md:text-3xl font-display font-semibold text-foreground">
               {p.aboutTitle}
             </h2>
           </div>
@@ -319,9 +316,9 @@ export default function Launch() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-background via-card to-background border-t border-white/5">
+      <section className="band-champagne relative py-20 md:py-28 border-t border-bronze/40">
         <div className="container mx-auto px-4 md:px-8 max-w-3xl text-center">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-display font-semibold text-foreground mb-4">
             {p.ctaTitle}
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed mb-8">
@@ -337,7 +334,7 @@ export default function Launch() {
                   contentType: "lead",
                 })
               }
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-lg bg-gradient-to-r from-primary to-secondary text-white transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(212,158,46,0.6)]"
+              className="btn btn-lg btn-primary"
               data-testid="launch-cta-start"
             >
               {p.ctaButton}
@@ -345,7 +342,7 @@ export default function Launch() {
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-lg border border-primary/40 bg-white/5 text-white transition-all duration-300 hover:bg-white/10 hover:border-primary/70"
+              className="btn btn-lg btn-glass"
               data-testid="launch-back-home"
             >
               <ArrowLeft className="w-5 h-5" />

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
+import { IntelligenceCore } from "@/components/visual/IntelligenceCore";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -365,16 +366,6 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   "get-started": Zap,
 };
 
-const colorMap: Record<string, { border: string; shadow: string; grad: string; iconColor: string }> = {
-  about:          { border: "hover:border-primary",   shadow: "hover:shadow-[0_0_25px_rgba(212,158,46,0.3)]",   grad: "from-primary/20",   iconColor: "text-primary" },
-  "why-choose-us":{ border: "hover:border-secondary", shadow: "hover:shadow-[0_0_25px_rgba(124,58,237,0.3)]", grad: "from-secondary/20", iconColor: "text-secondary" },
-  services:       { border: "hover:border-primary",   shadow: "hover:shadow-[0_0_25px_rgba(212,158,46,0.3)]",   grad: "from-primary/20",   iconColor: "text-primary" },
-  courses:        { border: "hover:border-secondary", shadow: "hover:shadow-[0_0_25px_rgba(124,58,237,0.3)]", grad: "from-secondary/20", iconColor: "text-secondary" },
-  systems:        { border: "hover:border-primary",   shadow: "hover:shadow-[0_0_25px_rgba(212,158,46,0.3)]",   grad: "from-primary/20",   iconColor: "text-primary" },
-  activities:     { border: "hover:border-primary",   shadow: "hover:shadow-[0_0_25px_rgba(212,158,46,0.3)]",   grad: "from-primary/20",   iconColor: "text-primary" },
-  "get-started":  { border: "hover:border-primary",   shadow: "hover:shadow-[0_0_25px_rgba(212,158,46,0.3)]",   grad: "from-primary/20",   iconColor: "text-primary" },
-};
-
 const statIcons = [BarChart3, Users, Network, Brain];
 
 
@@ -426,13 +417,13 @@ export default function Home() {
   }, [lang]);
 
   const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.12 } },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    hidden: { opacity: 0, y: 18 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
   };
 
   return (
@@ -440,124 +431,123 @@ export default function Home() {
       <Navbar />
 
       {/* ── Hero ── */}
-      <section className="relative min-h-[100dvh] flex items-center justify-center pt-20 pb-12 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={launchFeatureImageSrc()}
-            alt={li.signingAlt}
-            title={li.imageTitle}
-            width={LAUNCH_FEATURE_IMAGE_W}
-            height={LAUNCH_FEATURE_IMAGE_H}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-left-top"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/85 to-background" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_40%,transparent_100%)]" />
-          <motion.div
-            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-1/4 left-1/4 w-[40vw] h-[40vw] bg-primary/20 rounded-full blur-[120px]"
-          />
-          <motion.div
-            animate={{ scale: [1, 1.5, 1], opacity: [0.2, 0.4, 0.2] }}
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="absolute bottom-1/4 right-1/4 w-[30vw] h-[30vw] bg-secondary/20 rounded-full blur-[100px]"
-          />
+      <section className="relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-24">
+        {/* Light: white to ivory to champagne, three slow washes, and a grid
+            that fades out toward the edges. */}
+        <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
+          <div className="absolute inset-0 bg-[linear-gradient(160deg,#ffffff_0%,#fcfaf7_38%,#f1ede7_78%,#e9ded1_100%)]" />
+          <div className="aurora aurora-a top-[-12%] end-[-8%] h-[58vw] w-[58vw] max-h-[820px] max-w-[820px]" />
+          <div className="aurora aurora-b top-[18%] start-[-12%] h-[46vw] w-[46vw] max-h-[640px] max-w-[640px]" />
+          <div className="aurora aurora-c bottom-[-18%] end-[18%] h-[40vw] w-[40vw] max-h-[560px] max-w-[560px]" />
+          <div className="absolute inset-0 bg-grid mask-radial" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
         </div>
 
-        <div className="container relative z-10 mx-auto px-4 md:px-8 flex flex-col items-center text-center">
-          <motion.div variants={containerVariants} initial="hidden" animate="visible" className="max-w-4xl">
-            <motion.div
-              variants={itemVariants}
-              className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium tracking-wide"
-            >
-              <Award className="w-4 h-4" />
-              {t.badge}
-            </motion.div>
+        <div className="container relative z-10 mx-auto px-4 md:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
+            <motion.div variants={containerVariants} initial="hidden" animate="visible" className="max-w-2xl">
+              <motion.div variants={itemVariants} className="mb-6 flex items-start gap-3">
+                <Award aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-secondary" />
+                <span className="eyebrow">{t.badge}</span>
+              </motion.div>
 
-            <motion.h1
-              variants={itemVariants}
-              className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight text-white mb-6 flex items-center justify-center"
-            >
-              {heroHeadline}
-            </motion.h1>
+              {/* The headline is the page's largest paint: it is never held at
+                  opacity 0, so nothing delays it. */}
+              <h1 className="mb-6 font-display text-[2rem] font-semibold leading-[1.12] text-foreground sm:text-[2.5rem] lg:text-[2.75rem] xl:text-[3.25rem] xl:leading-[1.08]">
+                {heroHeadline}
+              </h1>
 
-            <motion.p
-              variants={itemVariants}
-              className="text-base md:text-lg text-white/85 max-w-3xl mx-auto mb-8 leading-relaxed"
-            >
-              {li.heroSubheadline}
-            </motion.p>
+              <motion.p
+                variants={itemVariants}
+                className="mb-8 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg"
+              >
+                {li.heroSubheadline}
+              </motion.p>
 
-            <motion.ul
-              variants={itemVariants}
-              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 mb-10"
-            >
-              {li.heroTrust.map((item, i) => (
-                <li
-                  key={i}
-                  className="inline-flex items-center gap-2 text-sm md:text-base text-white/90"
+              <motion.ul variants={itemVariants} className="mb-10 grid gap-3">
+                {li.heroTrust.map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-sm font-medium text-foreground md:text-base">
+                    <CheckCircle2 aria-hidden="true" className="h-5 w-5 shrink-0 text-secondary" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </motion.ul>
+
+              <motion.div variants={itemVariants} className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href="/details"
+                  onClick={() =>
+                    trackButtonClick({
+                      contentId: "start-ai-transformation",
+                      contentName: "Start Your AI Transformation",
+                      contentType: "lead",
+                    })
+                  }
+                  className="btn btn-lg btn-primary"
+                  data-testid="hero-cta-start"
                 >
-                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </motion.ul>
-
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <Link
-                href="/details"
-                onClick={() =>
-                  trackButtonClick({
-                    contentId: "start-ai-transformation",
-                    contentName: "Start Your AI Transformation",
-                    contentType: "lead",
-                  })
-                }
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-lg bg-gradient-to-r from-primary to-secondary text-white transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(212,158,46,0.6)]"
-                data-testid="hero-cta-start"
-              >
-                {t.cta}
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-              <Link
-                href={LAUNCH_PATH}
-                onClick={() =>
-                  trackButtonClick({
-                    contentId: "view-official-launch",
-                    contentName: "View Official Launch",
-                    contentType: "service",
-                  })
-                }
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-lg border border-primary/40 bg-white/5 text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-primary/70"
-                data-testid="hero-cta-launch"
-              >
-                {li.secondaryCta}
-                <ArrowRight className="w-5 h-5" />
-              </Link>
+                  {t.cta}
+                  <ArrowRight aria-hidden="true" className="h-5 w-5 rtl:rotate-180" />
+                </Link>
+                <Link
+                  href={LAUNCH_PATH}
+                  onClick={() =>
+                    trackButtonClick({
+                      contentId: "view-official-launch",
+                      contentName: "View Official Launch",
+                      contentType: "service",
+                    })
+                  }
+                  className="btn btn-lg btn-glass"
+                  data-testid="hero-cta-launch"
+                >
+                  {li.secondaryCta}
+                  <ArrowRight aria-hidden="true" className="h-5 w-5 rtl:rotate-180" />
+                </Link>
+              </motion.div>
             </motion.div>
-          </motion.div>
+
+            {/* The intelligence structure, with the launch photograph set into
+                a pane of glass in front of it. */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
+              className="relative mx-auto aspect-square w-full max-w-[420px] sm:max-w-[520px] lg:max-w-[600px]"
+            >
+              <IntelligenceCore className="absolute inset-0 h-full w-full" />
+              <figure className="glass absolute bottom-[2%] start-0 m-0 w-[54%] rounded-xl p-1.5 sm:w-[46%]">
+                <img
+                  src={launchFeatureImageSrc()}
+                  alt={li.signingAlt}
+                  title={li.imageTitle}
+                  width={LAUNCH_FEATURE_IMAGE_W}
+                  height={LAUNCH_FEATURE_IMAGE_H}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-[16/10] w-full rounded-lg object-cover"
+                />
+                <figcaption className="flex items-center gap-2 px-1.5 pb-1 pt-2">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-bronze" />
+                  <span className="eyebrow !text-[0.64rem]">{li.page.breadcrumbCurrent}</span>
+                </figcaption>
+              </figure>
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ── Official Launch Ceremony ── */}
-      <section
-        id="official-launch"
-        className="relative z-20 py-20 md:py-28 bg-gradient-to-b from-background via-card to-background border-y border-white/5"
-      >
+      <section id="official-launch" className="relative z-20 py-20 md:py-28">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <motion.figure
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl m-0"
+              className="surface relative m-0 overflow-hidden rounded-2xl p-2 shadow-xl"
             >
               <img
                 src={launchFeatureImageSrc()}
@@ -567,30 +557,28 @@ export default function Home() {
                 height={LAUNCH_FEATURE_IMAGE_H}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-auto object-cover"
+                className="h-auto w-full rounded-xl object-cover"
               />
-              <figcaption className="px-4 py-3 text-xs md:text-sm text-muted-foreground bg-card/80 border-t border-white/10">
+              <figcaption className="px-3 pb-2 pt-3 text-xs text-muted-foreground md:text-sm">
                 {li.imageCaption}
               </figcaption>
             </motion.figure>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="h-1 w-10 bg-primary rounded-full" />
-                <span className="text-sm uppercase tracking-wider text-primary/80 font-semibold">
-                  {li.page.breadcrumbCurrent}
-                </span>
+              <div className="mb-5 flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-10 bg-bronze" />
+                <span className="eyebrow">{li.page.breadcrumbCurrent}</span>
               </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-3">
+              <h2 className="mb-4 font-display text-3xl font-semibold text-foreground md:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
                 {li.sectionTitle}
               </h2>
-              <p className="text-primary/90 font-medium mb-6">{li.sectionSubtitle}</p>
-              <p className="text-muted-foreground text-lg leading-relaxed mb-8">
+              <p className="mb-6 font-medium text-secondary">{li.sectionSubtitle}</p>
+              <p className="mb-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
                 {li.sectionBody}
               </p>
               <Link
@@ -602,11 +590,11 @@ export default function Home() {
                     contentType: "service",
                   })
                 }
-                className="inline-flex items-center gap-2 px-7 py-3.5 text-base font-bold rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-black transition-all duration-300"
+                className="btn btn-lg btn-outline"
                 data-testid="ceremony-learn-more"
               >
                 {li.learnMore}
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight aria-hidden="true" className="h-5 w-5 rtl:rotate-180" />
               </Link>
             </motion.div>
           </div>
@@ -614,89 +602,98 @@ export default function Home() {
       </section>
 
       {/* ── Core Messaging ── */}
-      <section className="relative z-20 py-16 bg-gradient-to-r from-background via-card to-background border-y border-white/5">
+      <section className="band relative z-20 py-20 md:py-24">
+        <div aria-hidden="true" className="light-trail absolute inset-x-0 top-0" />
         <div className="container mx-auto px-4 text-center">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-2xl md:text-3xl font-display font-semibold text-white/90 max-w-4xl mx-auto"
+            className="mx-auto max-w-4xl font-display text-2xl font-semibold leading-snug tracking-tight text-foreground md:text-[2.25rem] md:leading-[1.2]"
           >
             {t.coreMsgPrefix}{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
-              {t.coreMsgSuffix}
-            </span>
+            <span className="text-secondary">{t.coreMsgSuffix}</span>
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="mt-6 flex justify-center"
+            className="mt-8 flex justify-center"
           >
             <span
               data-testid="trilingual-badge"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-card/60 px-4 py-2 text-sm text-muted-foreground backdrop-blur-sm"
+              className="surface inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-lg px-4 py-2.5 text-sm text-muted-foreground"
             >
-              <Globe className="w-4 h-4 text-primary shrink-0" />
-              <span className="font-semibold text-white/90">{t.trilingualLabel}</span>
-              <span className="text-white/30">—</span>
+              <Globe aria-hidden="true" className="h-4 w-4 shrink-0 text-secondary" />
+              <span className="font-semibold text-foreground">{t.trilingualLabel}</span>
+              <span aria-hidden="true" className="text-foreground/25">—</span>
               <span dir="ltr">English · Bahasa Malaysia · 中文</span>
             </span>
           </motion.div>
         </div>
+        <div aria-hidden="true" className="rule-bronze absolute inset-x-0 bottom-0 opacity-50" />
       </section>
 
       {/* ── Icon Navigation ── */}
-      <section id="explore" className="py-24 relative overflow-hidden">
+      <section id="explore" className="relative overflow-hidden py-24 md:py-28">
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="mb-12 max-w-2xl"
           >
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-3">
-              {t.exploreTitle} <span className="text-primary">MODUS AI</span>
+            <h2 className="mb-3 font-display text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">
+              {t.exploreTitle} <span className="text-secondary">MODUS AI</span>
             </h2>
-            <p className="text-muted-foreground">{t.exploreSubtitle}</p>
+            <p className="text-lg text-muted-foreground">{t.exploreSubtitle}</p>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
+          {/* Seven entries: the first takes a double cell, so the grid closes
+              as two full rows of four with no orphan. */}
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {t.navItems.map((item, index) => {
               const Icon = iconMap[item.id];
-              const colors = colorMap[item.id];
-              const cardClassName = `group relative flex flex-col items-center justify-center p-6 h-full rounded-2xl bg-card/50 border border-white/10 backdrop-blur-sm overflow-hidden transition-all duration-500 ${colors.border} ${colors.shadow}`;
-              const track = () =>
-                trackButtonClick({
-                  contentId: `explore-${item.id}`,
-                  contentName: `Explore: ${item.title}`,
-                  contentType: "service",
-                });
-              const cardInner = (
-                <>
-                  <div className={`absolute inset-0 bg-gradient-to-b ${colors.grad} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-                  <Icon className={`w-10 h-10 mb-4 ${colors.iconColor} opacity-60 group-hover:opacity-100 transition-all duration-300 relative z-10 group-hover:scale-110`} />
-                  <h3 className="text-sm md:text-base font-display font-bold text-white mb-1 relative z-10 text-center">{item.title}</h3>
-                  <p className="text-xs text-muted-foreground text-center relative z-10 hidden md:block">{item.desc}</p>
-                </>
-              );
+              const lead = index === 0;
               return (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  transition={{ duration: 0.5, delay: index * 0.06 }}
+                  className={lead ? "col-span-2" : ""}
                 >
                   <Link
                     href={`/details#${item.id}`}
-                    onClick={track}
-                    className={cardClassName}
+                    onClick={() =>
+                      trackButtonClick({
+                        contentId: `explore-${item.id}`,
+                        contentName: `Explore: ${item.title}`,
+                        contentType: "service",
+                      })
+                    }
+                    className={`surface surface-hover group relative flex h-full min-h-[148px] flex-col justify-between overflow-hidden rounded-xl p-5 md:min-h-[176px] md:p-6 ${
+                      lead ? "band-champagne" : ""
+                    }`}
                     data-testid={`icon-nav-${item.id}`}
                   >
-                    {cardInner}
+                    {lead && <span aria-hidden="true" className="absolute inset-0 bg-grid-fine mask-radial" />}
+                    <div className="relative flex items-start justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-bronze/40 bg-white/70 text-secondary transition-colors duration-300 group-hover:border-umber group-hover:bg-umber group-hover:text-ivory">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="index-num">{String(index + 1).padStart(2, "0")}</span>
+                    </div>
+                    <div className="relative mt-6">
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-display text-base font-semibold text-foreground md:text-lg">{item.title}</h3>
+                        <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 -translate-x-1 text-secondary opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 rtl:rotate-180" />
+                      </div>
+                      <span className="mt-1 hidden text-sm text-muted-foreground md:block">{item.desc}</span>
+                    </div>
                   </Link>
                 </motion.div>
               );
@@ -706,19 +703,19 @@ export default function Home() {
       </section>
 
       {/* ── Video Section ── */}
-      <section className="py-24 bg-card border-t border-b border-white/5 relative overflow-hidden">
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      <section className="band relative overflow-hidden py-24 md:py-28">
+        <div aria-hidden="true" className="rule-bronze absolute inset-x-0 top-0 opacity-50" />
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="mb-12 text-center md:mb-16"
           >
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
-              {t.videoTitle} <span className="text-primary">{t.videoTitleHighlight}</span>
+            <h2 className="mb-4 font-display text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">
+              {t.videoTitle} <span className="text-secondary">{t.videoTitleHighlight}</span>
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">{t.videoSubtitle}</p>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">{t.videoSubtitle}</p>
           </motion.div>
 
           <motion.div
@@ -726,9 +723,9 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-4xl mx-auto group rounded-2xl overflow-hidden border border-white/10 hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_40px_rgba(212,158,46,0.2)] bg-background"
+            className="surface group mx-auto max-w-4xl rounded-2xl p-2 shadow-xl"
           >
-            <div className="relative aspect-video bg-black overflow-hidden">
+            <div className="relative aspect-video overflow-hidden rounded-xl bg-ink">
               {isVideoPlaying ? (
                 <video
                   key={videoSrc}
@@ -736,71 +733,73 @@ export default function Home() {
                   controls
                   autoPlay
                   playsInline
-                  className="absolute inset-0 w-full h-full object-contain bg-black"
+                  className="absolute inset-0 h-full w-full bg-ink object-contain"
                   data-testid="video-player"
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
                   <video
                     key={`${videoSrc}-poster`}
+                    aria-hidden="true"
+                    tabIndex={-1}
                     src={videoSrc}
                     muted
                     playsInline
                     preload="metadata"
-                    className="absolute inset-0 w-full h-full object-cover opacity-50"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background/40 to-secondary/20" />
-                  <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:30px_30px]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/10 to-ink/20" />
                   <button
                     onClick={() => setIsVideoPlaying(true)}
                     data-testid="video-play"
                     aria-label="Play video"
-                    className="relative z-10 w-20 h-20 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/40 group-hover:shadow-[0_0_40px_rgba(212,158,46,0.7)]"
+                    className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full border border-ivory/70 bg-ivory/90 shadow-xl backdrop-blur-md transition-transform duration-300 hover:scale-105 active:scale-95"
                   >
-                    <Play className="w-8 h-8 text-primary ml-1" />
+                    <Play aria-hidden="true" className="ml-1 h-7 w-7 fill-umber text-umber" />
                   </button>
                 </div>
               )}
             </div>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-secondary/50 to-transparent" />
+        <div aria-hidden="true" className="rule-bronze absolute inset-x-0 bottom-0 opacity-50" />
       </section>
 
       {/* ── Stats ── */}
-      <section className="py-24 bg-background relative">
-        <div className="container mx-auto px-4 md:px-8 text-center relative z-10">
+      <section className="relative py-24 md:py-28">
+        <div className="container relative z-10 mx-auto px-4 md:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-16"
+            className="mb-14 max-w-2xl"
           >
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
-              {t.statsTitle} <span className="text-primary">{t.statsTitleHighlight}</span>
+            <h2 className="mb-4 font-display text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">
+              {t.statsTitle} <span className="text-secondary">{t.statsTitleHighlight}</span>
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">{t.statsSubtitle}</p>
+            <p className="text-lg text-muted-foreground">{t.statsSubtitle}</p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Figures on hairlines rather than in boxes. */}
+          <div className="grid grid-cols-2 border-t border-border lg:grid-cols-4">
             {t.stats.map((stat, i) => {
               const Icon = statIcons[i];
               return (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.15 }}
-                  className="p-8 rounded-2xl bg-card border border-primary/20 flex flex-col items-center justify-center hover:border-primary/50 hover:shadow-[0_0_25px_rgba(212,158,46,0.1)] transition-all duration-300"
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className={`border-b border-border px-1 py-8 sm:px-6 lg:border-b-0 lg:py-10 ${
+                    i % 2 === 1 ? "border-s ps-5" : ""
+                  } ${i > 0 ? "lg:border-s lg:ps-6" : "lg:ps-0"}`}
                 >
-                  <Icon className="w-10 h-10 text-secondary mb-4 opacity-80" />
-                  <div className="text-4xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary mb-2">
+                  <Icon aria-hidden="true" className="mb-6 h-5 w-5 text-bronze" />
+                  <div className="mb-2 font-display text-4xl font-semibold tracking-tight text-primary tabular-nums md:text-5xl">
                     {stat.value}
                   </div>
-                  <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider text-center">
-                    {stat.label}
-                  </div>
+                  <div className="text-sm font-medium text-muted-foreground">{stat.label}</div>
                 </motion.div>
               );
             })}
@@ -809,65 +808,63 @@ export default function Home() {
       </section>
 
       {/* ── Testimonials ── */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-b from-card to-background border-t border-white/5">
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
-              {t.testimonialTitle} <span className="text-primary">{t.testimonialTitleHighlight}</span>
+      <section className="band relative overflow-hidden py-24 md:py-28">
+        <div aria-hidden="true" className="rule-bronze absolute inset-x-0 top-0 opacity-50" />
+        <div className="container relative z-10 mx-auto px-4 md:px-8">
+          <div className="mb-14 text-center">
+            <h2 className="mb-4 font-display text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">
+              {t.testimonialTitle} <span className="text-secondary">{t.testimonialTitleHighlight}</span>
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">{t.testimonialSubtitle}</p>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">{t.testimonialSubtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
             {t.testimonials.map((testimonial, i) => (
-              <motion.div
+              <motion.figure
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.2 }}
-                className="p-8 rounded-2xl bg-background border border-white/10 hover:border-primary/30 transition-colors relative"
+                transition={{ duration: 0.5, delay: i * 0.15 }}
+                className="surface m-0 flex flex-col justify-between rounded-2xl p-8 md:p-10"
               >
-                <div className="absolute top-4 left-4 text-6xl text-primary/10 font-serif leading-none">"</div>
-                <p className="text-lg text-white/90 relative z-10 mb-6 mt-4">{testimonial.quote}</p>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-secondary/20 border border-secondary/30 flex items-center justify-center text-secondary font-bold font-display">
+                <blockquote className="m-0">
+                  <span aria-hidden="true" className="mb-4 block font-serif text-5xl leading-none text-bronze">“</span>
+                  <p className="text-lg leading-relaxed text-foreground">{testimonial.quote}</p>
+                </blockquote>
+                <figcaption className="mt-8 flex items-center gap-4 border-t border-border pt-6">
+                  <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-lg border border-bronze/40 bg-sand font-display font-semibold text-primary">
                     {testimonial.author.charAt(0)}
-                  </div>
-                  <div>
-                    <div className="font-bold text-white">{testimonial.author}</div>
-                    <div className="text-sm text-primary">{testimonial.role}</div>
-                  </div>
-                </div>
-              </motion.div>
+                  </span>
+                  <span>
+                    <span className="block font-semibold text-foreground">{testimonial.author}</span>
+                    <span className="block text-sm text-muted-foreground">{testimonial.role}</span>
+                  </span>
+                </figcaption>
+              </motion.figure>
             ))}
           </div>
         </div>
       </section>
 
       {/* ── Footer CTA ── */}
-      <section className="py-20 bg-background border-t border-white/5 relative">
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent pointer-events-none" />
-        <div className="container mx-auto px-4 text-center relative z-10">
+      <section className="relative px-4 py-20 md:px-8 md:py-28">
+        <div className="band-champagne relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-bronze/30 px-6 py-16 text-center shadow-lg md:px-12 md:py-20">
+          <div aria-hidden="true" className="absolute inset-0 bg-grid mask-radial" />
+          <div aria-hidden="true" className="light-trail absolute inset-x-0 top-0" />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="relative z-10"
           >
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
+            <h2 className="mb-4 font-display text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">
               {t.footerTitle}{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
-                {t.footerTitleHighlight}
-              </span>
+              <span className="text-secondary">{t.footerTitleHighlight}</span>
             </h2>
-            <p className="text-muted-foreground mb-8 max-w-xl mx-auto">{t.footerSubtitle}</p>
-            <Link
-              href="/details#get-started"
-              className="inline-flex items-center gap-2 px-10 py-4 text-lg font-bold rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,158,46,0.5)]"
-              data-testid="footer-cta"
-            >
-              {t.footerCta} <ArrowRight className="w-5 h-5" />
+            <p className="mx-auto mb-8 max-w-xl text-lg text-foreground/80">{t.footerSubtitle}</p>
+            <Link href="/details#get-started" className="btn btn-lg btn-primary" data-testid="footer-cta">
+              {t.footerCta} <ArrowRight aria-hidden="true" className="h-5 w-5 rtl:rotate-180" />
             </Link>
           </motion.div>
         </div>

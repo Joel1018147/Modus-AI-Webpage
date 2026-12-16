@@ -43,11 +43,11 @@ export const systemGroups: SystemGroup[] = [
     packagingNoteKey: "easyDoPackaging",
     icon: Building2,
     styles: {
-      iconWrap: "bg-primary/10 border-primary/30",
+      iconWrap: "bg-sand border-bronze/40",
       icon: "text-primary",
-      badge: "bg-primary/15 text-primary border-primary/30",
+      badge: "bg-sand text-primary border-bronze/40",
       arrow: "group-hover:text-primary",
-      card: "hover:border-primary/40 hover:shadow-[0_0_30px_rgba(212,158,46,0.12)]",
+      card: "hover:border-bronze hover:shadow-lg",
     },
     systems: [
       { id: "easydo-main", name: "M-EasyDo AI+ Super App", isMain: true, url: "https://m-easydo-ai-production.up.railway.app/#ecosystem" },
@@ -69,11 +69,11 @@ export const systemGroups: SystemGroup[] = [
     taglineKey: "easyToolsTagline",
     icon: Wrench,
     styles: {
-      iconWrap: "bg-secondary/10 border-secondary/30",
+      iconWrap: "bg-sand border-bronze/40",
       icon: "text-secondary",
-      badge: "bg-secondary/15 text-secondary border-secondary/30",
+      badge: "bg-sand text-secondary border-bronze/40",
       arrow: "group-hover:text-secondary",
-      card: "hover:border-secondary/40 hover:shadow-[0_0_30px_rgba(124,58,237,0.12)]",
+      card: "hover:border-bronze hover:shadow-lg",
     },
     systems: [
       { id: "easytools-main", name: "M-EasyTools AI+ Super App", isMain: true, url: "https://m-easytools-ai-production.up.railway.app/#ecosystem" },
@@ -98,10 +98,10 @@ export const systemGroups: SystemGroup[] = [
     icon: ShoppingBag,
     styles: {
       iconWrap: "bg-emerald-500/10 border-emerald-500/30",
-      icon: "text-emerald-400",
-      badge: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
-      arrow: "group-hover:text-emerald-400",
-      card: "hover:border-emerald-500/40 hover:shadow-[0_0_30px_rgba(16,185,129,0.12)]",
+      icon: "text-emerald-700",
+      badge: "bg-emerald-500/15 text-emerald-700 border-emerald-500/30",
+      arrow: "group-hover:text-emerald-700",
+      card: "hover:border-emerald-500/40 hover:shadow-lg",
     },
     systems: [
       { id: "commerce-main", name: "M-EasyCommerce AI+ Super App", isMain: true, url: "https://m-easycommerceai-production.up.railway.app/#ecosystem" },
@@ -130,10 +130,10 @@ export const systemGroups: SystemGroup[] = [
     icon: Moon,
     styles: {
       iconWrap: "bg-teal-500/10 border-teal-500/30",
-      icon: "text-teal-400",
-      badge: "bg-teal-500/15 text-teal-400 border-teal-500/30",
-      arrow: "group-hover:text-teal-400",
-      card: "hover:border-teal-500/40 hover:shadow-[0_0_30px_rgba(20,184,166,0.12)]",
+      icon: "text-teal-700",
+      badge: "bg-teal-500/15 text-teal-700 border-teal-500/30",
+      arrow: "group-hover:text-teal-700",
+      card: "hover:border-teal-500/40 hover:shadow-lg",
     },
     systems: [
       { id: "halal-main", name: "M-EasyHalal AI+ Super App", isMain: true, url: "https://m-easyhalal-ai-production.up.railway.app/#ecosystem" },
@@ -164,10 +164,10 @@ export const systemGroups: SystemGroup[] = [
     icon: GraduationCap,
     styles: {
       iconWrap: "bg-blue-500/10 border-blue-500/30",
-      icon: "text-blue-400",
-      badge: "bg-blue-500/15 text-blue-400 border-blue-500/30",
-      arrow: "group-hover:text-blue-400",
-      card: "hover:border-blue-500/40 hover:shadow-[0_0_30px_rgba(59,130,246,0.12)]",
+      icon: "text-blue-700",
+      badge: "bg-blue-500/15 text-blue-700 border-blue-500/30",
+      arrow: "group-hover:text-blue-700",
+      card: "hover:border-blue-500/40 hover:shadow-lg",
     },
     systems: [
       { id: "school-main", name: "M-EasySchool AI+ Super App", isMain: true, url: "https://m-easyschool-ai-production.up.railway.app/#ecosystem" },
@@ -199,10 +199,10 @@ export const systemGroups: SystemGroup[] = [
     icon: Store,
     styles: {
       iconWrap: "bg-rose-500/10 border-rose-500/30",
-      icon: "text-rose-400",
-      badge: "bg-rose-500/15 text-rose-400 border-rose-500/30",
-      arrow: "group-hover:text-rose-400",
-      card: "hover:border-rose-500/40 hover:shadow-[0_0_30px_rgba(190,24,93,0.14)]",
+      icon: "text-rose-700",
+      badge: "bg-rose-500/15 text-rose-700 border-rose-500/30",
+      arrow: "group-hover:text-rose-700",
+      card: "hover:border-rose-500/40 hover:shadow-lg",
     },
     systems: [
       { id: "pos-main", name: "M-EasyPOS AI+ Super App", isMain: true, url: "https://m-easypos-ai-production.up.railway.app/#ecosystem" },
@@ -224,10 +224,10 @@ export const systemGroups: SystemGroup[] = [
     icon: Leaf,
     styles: {
       iconWrap: "bg-lime-500/10 border-lime-500/30",
-      icon: "text-lime-400",
-      badge: "bg-lime-500/15 text-lime-400 border-lime-500/30",
-      arrow: "group-hover:text-lime-400",
-      card: "hover:border-lime-500/40 hover:shadow-[0_0_30px_rgba(132,204,22,0.14)]",
+      icon: "text-lime-800",
+      badge: "bg-lime-500/15 text-lime-800 border-lime-500/30",
+      arrow: "group-hover:text-lime-800",
+      card: "hover:border-lime-500/40 hover:shadow-lg",
     },
     systems: [
       { id: "esg-main", name: "ESG AI+ Super App", isMain: true, url: "https://esgsuperappai-production.up.railway.app/" },

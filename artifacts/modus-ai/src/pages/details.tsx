@@ -1077,20 +1077,21 @@ export default function Details() {
   }, [location]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground pb-24">
+    <div className="relative min-h-screen bg-background text-foreground pb-24">
       <Navbar />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-grid mask-fade-b" />
 
       <div className="fixed bottom-8 right-8 z-50">
         <Link
           href="/"
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-card/80 backdrop-blur-md border border-white/10 hover:border-primary hover:bg-primary/10 transition-all duration-300 shadow-lg text-sm font-medium"
+          className="flex items-center gap-2 glass px-4 py-2.5 rounded-lg hover:border-bronze transition-colors duration-300 text-sm font-medium"
           data-testid="back-to-home"
         >
           <ArrowLeft className="w-4 h-4" /> {t.backToHome}
         </Link>
       </div>
 
-      <main className="container mx-auto px-4 md:px-8 pt-32 max-w-5xl flex flex-col gap-32">
+      <main className="container mx-auto px-4 md:px-8 relative pt-36 max-w-5xl flex flex-col gap-28">
 
         {/* Page-level H1: every other heading on this page is an h2 section
             heading, so without this the document had no h1 at all. */}
@@ -1112,15 +1113,15 @@ export default function Details() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="mb-12 rounded-3xl overflow-hidden border border-primary/30 bg-card shadow-[0_0_50px_rgba(212,158,46,0.15)] hover:shadow-[0_0_60px_rgba(212,158,46,0.25)] transition-shadow duration-500"
+            className="mb-12 rounded-2xl overflow-hidden border border-bronze/40 bg-card shadow-md hover:shadow-lg transition-shadow duration-500"
           >
             <img
               src={ribbonGovernorImg}
               alt={t.about.ribbonCaption}
-              className="w-full h-auto object-contain bg-black"
+              className="w-full h-auto object-contain bg-sand"
               data-testid="img-ribbon-governor"
             />
-            <figcaption className="px-6 md:px-10 py-5 text-center text-sm md:text-base text-muted-foreground border-t border-primary/20 bg-gradient-to-b from-primary/5 to-transparent">
+            <figcaption className="px-6 md:px-10 py-5 text-center text-sm md:text-base text-muted-foreground border-t border-bronze/40 bg-card">
               {t.about.ribbonCaption}{" "}
               <Link
                 href={LAUNCH_PATH}
@@ -1134,24 +1135,24 @@ export default function Details() {
           </motion.figure>
 
           <div className="flex items-center gap-4 mb-8">
-            <div className="h-1 w-12 bg-primary" />
-            <h2 className="text-4xl md:text-5xl font-display font-bold">
-              {t.about.title} <span className="text-primary">{t.about.titleHighlight}</span>
+            <div className="h-px w-12 bg-bronze" />
+            <h2 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-display font-semibold">
+              {t.about.title} <span className="text-secondary">{t.about.titleHighlight}</span>
             </h2>
           </div>
 
-          <div className="p-8 md:p-12 rounded-3xl bg-card border border-white/5 relative overflow-hidden group hover:border-primary/30 transition-colors duration-500 mb-8">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] group-hover:bg-primary/10 transition-colors duration-500" />
+          <div className="p-8 md:p-12 rounded-2xl bg-card border border-border relative overflow-hidden group hover:border-bronze transition-colors duration-500 mb-8">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-sand rounded-full blur-[80px] group-hover:bg-champagne transition-colors duration-500" />
             <div className="relative z-10 text-lg md:text-xl text-muted-foreground leading-relaxed space-y-6">
               <p>
-                <strong className="text-white font-display">MODUS AI Associates</strong>{" "}
+                <strong className="text-foreground font-display">MODUS AI Associates</strong>{" "}
                 {t.about.p1}
               </p>
               <p>
                 {t.about.p2Prefix}
                 <strong className="text-primary">{t.about.p2Bold}</strong>,{" "}
-                <a href="https://www.ITCast.cn" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80 transition-colors">www.ITCast.cn</a>,{" "}
-                <a href="https://www.uulian.com" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80 transition-colors">www.uulian.com</a>
+                <a href="https://www.ITCast.cn" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-secondary transition-colors">www.ITCast.cn</a>,{" "}
+                <a href="https://www.uulian.com" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-secondary transition-colors">www.uulian.com</a>
                 {t.about.p2Suffix}
               </p>
               <p>
@@ -1162,12 +1163,12 @@ export default function Details() {
               <p>
                 {t.about.p4.split(t.about.p4Bold).map((part, i, arr) =>
                   i < arr.length - 1
-                    ? <React.Fragment key={i}>{part}<strong className="text-white">{t.about.p4Bold}</strong></React.Fragment>
+                    ? <React.Fragment key={i}>{part}<strong className="text-foreground">{t.about.p4Bold}</strong></React.Fragment>
                     : part
                 )}
               </p>
-              <p className="font-medium text-white/80">
-                <strong className="text-white">{t.about.p5Bold}</strong>
+              <p className="font-medium text-foreground/90">
+                <strong className="text-foreground">{t.about.p5Bold}</strong>
                 {t.about.p5}
               </p>
             </div>
@@ -1185,13 +1186,13 @@ export default function Details() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="flex items-center gap-4 p-5 rounded-2xl bg-card border border-primary/20 hover:border-primary/50 transition-colors"
+                className="flex items-center gap-4 p-5 rounded-2xl bg-card border border-bronze/40 hover:border-bronze transition-colors"
               >
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
+                <div className="w-12 h-12 rounded-full bg-sand flex items-center justify-center border border-bronze/40 shrink-0">
                   <badge.icon className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <div className="font-display font-bold text-white">{badge.label}</div>
+                  <div className="font-display font-semibold text-foreground">{badge.label}</div>
                   <div className="text-xs text-muted-foreground">{badge.sub}</div>
                 </div>
               </motion.div>
@@ -1209,10 +1210,10 @@ export default function Details() {
           className="scroll-mt-32"
         >
           <div className="flex items-center gap-4 mb-8 justify-end">
-            <h2 className="text-4xl md:text-5xl font-display font-bold">
+            <h2 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-display font-semibold">
               {t.why.title} <span className="text-secondary">{t.why.titleHighlight}</span>
             </h2>
-            <div className="h-1 w-12 bg-secondary" />
+            <div className="h-px w-12 bg-bronze" />
           </div>
 
           {/* The cards enter from `x: 20`, so until they animate in they sit past
@@ -1229,12 +1230,12 @@ export default function Details() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className={`flex items-start gap-4 p-6 rounded-2xl bg-card border border-white/5 hover:border-${point.accent}/50 hover:bg-${point.accent}/5 transition-all duration-300 group`}
+                  className="surface surface-hover flex items-start gap-4 p-6 rounded-xl group"
                 >
-                  <div className={`mt-1 bg-${point.accent}/20 p-2 rounded-full shrink-0 group-hover:bg-${point.accent}/40 transition-colors duration-300`}>
-                    <Icon className={`w-5 h-5 text-${point.accent}`} />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-bronze/40 bg-sand text-secondary transition-colors duration-300 group-hover:border-umber group-hover:bg-umber group-hover:text-ivory">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <p className="text-base font-medium text-white/90 leading-snug">{point.text}</p>
+                  <p className="text-base font-medium text-foreground leading-snug">{point.text}</p>
                 </motion.div>
               );
             })}
@@ -1251,9 +1252,9 @@ export default function Details() {
           className="scroll-mt-32"
         >
           <div className="flex items-center gap-4 mb-8">
-            <div className="h-1 w-12 bg-primary" />
-            <h2 className="text-4xl md:text-5xl font-display font-bold">
-              {t.services.title} <span className="text-primary">{t.services.titleHighlight}</span>
+            <div className="h-px w-12 bg-bronze" />
+            <h2 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-display font-semibold">
+              {t.services.title} <span className="text-secondary">{t.services.titleHighlight}</span>
             </h2>
           </div>
 
@@ -1265,17 +1266,17 @@ export default function Details() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="group p-8 rounded-3xl bg-card border border-white/10 hover:border-primary hover:shadow-[0_0_30px_rgba(212,158,46,0.15)] transition-all duration-500 relative overflow-hidden"
+                className={`surface surface-hover group p-8 rounded-2xl relative overflow-hidden ${t.services.items.length % 2 === 1 && i === t.services.items.length - 1 ? "md:col-span-2" : ""}`}
                 data-testid={`service-card-${i}`}
               >
-                <div className="absolute top-0 left-0 w-1 h-full bg-primary/20 group-hover:bg-primary transition-colors duration-300" />
-                <div className="absolute top-4 right-4 px-2 py-0.5 rounded-full text-xs font-medium border border-primary/20 text-primary/70 font-mono">
+                <div className="absolute top-0 left-0 w-px h-full bg-champagne group-hover:bg-bronze transition-colors duration-300" />
+                <div className="absolute top-4 right-4 px-2 py-0.5 rounded-md text-xs font-medium border border-bronze/40 text-secondary font-mono">
                   {service.tag}
                 </div>
-                <div className="mb-4 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:bg-primary/20 transition-colors">
+                <div className="mb-4 w-12 h-12 rounded-xl bg-sand flex items-center justify-center border border-bronze/40 group-hover:bg-champagne transition-colors">
                   <service.icon className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-display font-bold mb-3 group-hover:text-primary transition-colors">
+                <h3 className="text-xl font-display font-semibold mb-3 group-hover:text-primary transition-colors">
                   {service.title}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{service.desc}</p>
@@ -1297,9 +1298,9 @@ export default function Details() {
           className="scroll-mt-32"
         >
           <div className="flex items-center gap-4 mb-4">
-            <div className="h-1 w-12 bg-primary" />
-            <h2 className="text-4xl md:text-5xl font-display font-bold">
-              {t.courses.title} <span className="text-primary">{t.courses.titleHighlight}</span>
+            <div className="h-px w-12 bg-bronze" />
+            <h2 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-display font-semibold">
+              {t.courses.title} <span className="text-secondary">{t.courses.titleHighlight}</span>
             </h2>
           </div>
           <p className="text-muted-foreground mb-10 text-lg max-w-3xl">
@@ -1307,20 +1308,20 @@ export default function Details() {
           </p>
 
           {/* Unified accordion — no table shown before expanding */}
-          <div className="rounded-2xl overflow-hidden border border-white/10">
+          <div className="rounded-2xl overflow-hidden border border-border">
             {t.courses.items.map((course, i) => (
-              <div key={course.no} className="border-b border-white/8 last:border-b-0">
+              <div key={course.no} className="border-b border-border last:border-b-0">
                 {/* Row header — only number + title visible before expand */}
                 <button
                   className={`w-full flex items-center gap-4 px-5 py-4 text-left transition-all duration-200 ${
                     expandedCourse === course.no
-                      ? "bg-primary/10"
-                      : i % 2 === 0 ? "bg-card/40 hover:bg-primary/5" : "bg-card/20 hover:bg-primary/5"
+                      ? "bg-sand"
+                      : i % 2 === 0 ? "bg-card/40 hover:bg-sand" : "bg-card/20 hover:bg-sand"
                   }`}
-                  onClick={() => setExpandedCourse(expandedCourse === course.no ? null : course.no)}
+                  aria-expanded={expandedCourse === course.no} onClick={() => setExpandedCourse(expandedCourse === course.no ? null : course.no)}
                 >
-                  <span className="text-secondary font-display font-bold text-sm w-8 shrink-0">{course.no}</span>
-                  <span className="font-semibold text-white flex-1 text-left text-sm md:text-base leading-snug">{course.title}</span>
+                  <span className="text-secondary font-display font-semibold text-sm w-8 shrink-0">{course.no}</span>
+                  <span className="font-semibold text-foreground flex-1 text-left text-sm md:text-base leading-snug">{course.title}</span>
                   <ChevronDown
                     className={`w-4 h-4 text-primary shrink-0 transition-transform duration-300 ${
                       expandedCourse === course.no ? "rotate-180" : ""
@@ -1338,35 +1339,35 @@ export default function Details() {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <div className="bg-background/70 border-t border-primary/20">
+                      <div className="bg-background/70 border-t border-bronze/40">
                         <div className="px-5 pt-4 pb-2">
-                          <p className="text-white/65 text-xs leading-relaxed italic border-l-2 border-primary pl-3">{course.summary}</p>
+                          <p className="text-muted-foreground text-xs leading-relaxed italic border-l-2 border-primary pl-3">{course.summary}</p>
                         </div>
                         <div className="overflow-x-auto pb-4 px-4">
                           <table className="w-full text-xs border-collapse min-w-[560px]">
                             <thead>
-                              <tr className="border-b border-white/20">
-                                <th className="text-left py-2 px-3 font-display font-bold text-primary/70 uppercase tracking-wider w-[18%]">{t.courses.headers.title}</th>
-                                <th className="text-left py-2 px-3 font-display font-bold text-primary/70 uppercase tracking-wider w-[24%]">{t.courses.headers.features}</th>
-                                <th className="text-left py-2 px-3 font-display font-bold text-primary/70 uppercase tracking-wider w-[24%]">{t.courses.headers.benefits}</th>
-                                <th className="text-left py-2 px-3 font-display font-bold text-primary/70 uppercase tracking-wider w-[12%]">{t.courses.headers.duration}</th>                                <th className="text-left py-2 px-3 font-display font-bold text-primary/70 uppercase tracking-wider">{t.courses.headers.recognition}</th>
+                              <tr className="border-b border-border">
+                                <th className="text-left py-2 px-3 font-display font-semibold text-secondary uppercase tracking-wider w-[18%]">{t.courses.headers.title}</th>
+                                <th className="text-left py-2 px-3 font-display font-semibold text-secondary uppercase tracking-wider w-[24%]">{t.courses.headers.features}</th>
+                                <th className="text-left py-2 px-3 font-display font-semibold text-secondary uppercase tracking-wider w-[24%]">{t.courses.headers.benefits}</th>
+                                <th className="text-left py-2 px-3 font-display font-semibold text-secondary uppercase tracking-wider w-[12%]">{t.courses.headers.duration}</th>                                <th className="text-left py-2 px-3 font-display font-semibold text-secondary uppercase tracking-wider">{t.courses.headers.recognition}</th>
                               </tr>
                             </thead>
                             <tbody>
                               <tr className="align-top">
-                                <td className="py-3 px-3 font-semibold text-white leading-snug">{course.title}</td>
-                                <td className="py-3 px-3 text-white/70 leading-relaxed">
+                                <td className="py-3 px-3 font-semibold text-foreground leading-snug">{course.title}</td>
+                                <td className="py-3 px-3 text-muted-foreground leading-relaxed">
                                   {course.features.map((f, fi) => (
-                                    <span key={fi} className="block">{fi > 0 && <span className="text-white/20 mr-1">·</span>}{f}</span>
+                                    <span key={fi} className="block">{fi > 0 && <span className="text-foreground/25 mr-1">·</span>}{f}</span>
                                   ))}
                                 </td>
-                                <td className="py-3 px-3 text-white/70 leading-relaxed">
+                                <td className="py-3 px-3 text-muted-foreground leading-relaxed">
                                   {course.benefits.map((b, bi) => (
-                                    <span key={bi} className="block">{bi > 0 && <span className="text-white/20 mr-1">·</span>}{b}</span>
+                                    <span key={bi} className="block">{bi > 0 && <span className="text-foreground/25 mr-1">·</span>}{b}</span>
                                   ))}
                                 </td>
-                                <td className="py-3 px-3 text-white/80 whitespace-nowrap">{course.duration}</td>                                <td className="py-3 px-3">
-                                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary/10 border border-secondary/30 text-secondary font-medium whitespace-nowrap">{course.recognition}</span>
+                                <td className="py-3 px-3 text-foreground/90 whitespace-nowrap">{course.duration}</td>                                <td className="py-3 px-3">
+                                  <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-sand border border-bronze/40 text-secondary font-medium whitespace-nowrap">{course.recognition}</span>
                                 </td>
                               </tr>
                             </tbody>
@@ -1391,9 +1392,9 @@ export default function Details() {
           className="scroll-mt-32"
         >
           <div className="flex items-center gap-4 mb-4">
-            <div className="h-1 w-12 bg-primary" />
-            <h2 className="text-4xl md:text-5xl font-display font-bold">
-              {si.title} <span className="text-primary">{si.titleHighlight}</span>
+            <div className="h-px w-12 bg-bronze" />
+            <h2 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-display font-semibold">
+              {si.title} <span className="text-secondary">{si.titleHighlight}</span>
             </h2>
           </div>
           <p className="text-muted-foreground mb-10 text-lg max-w-3xl">{si.subtitle}</p>
@@ -1409,17 +1410,17 @@ export default function Details() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: gi * 0.15 }}
-                  className={`rounded-2xl bg-card/50 border border-white/10 backdrop-blur-sm p-6 md:p-8 transition-all duration-500 ${group.styles.card} ${isWide ? "lg:col-span-2" : ""}`}
+                  className={`rounded-2xl bg-card border border-border shadow-sm p-6 md:p-8 transition-all duration-500 ${group.styles.card} ${isWide ? "lg:col-span-2" : ""}`}
                 >
-                  <div className="flex items-center gap-4 mb-6 pb-6 border-b border-white/10">
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center border ${group.styles.iconWrap}`}>
+                  <div className="flex items-center gap-4 mb-6 pb-6 border-b border-border">
+                    <div className={`w-12 h-12 shrink-0 rounded-xl flex items-center justify-center border ${group.styles.iconWrap}`}>
                       <GroupIcon className={`w-6 h-6 ${group.styles.icon}`} />
                     </div>
                     <div>
                       {/* Brand and system names are Latin and often end in "+",
                           which bidi treats as neutral and would reorder to the
                           wrong end of the line in RTL. <bdi> isolates them. */}
-                      <h3 className="text-xl font-display font-bold text-white"><bdi>{group.brand}</bdi></h3>
+                      <h3 className="text-xl font-display font-semibold text-foreground"><bdi>{group.brand}</bdi></h3>
                       <p className="text-sm text-muted-foreground">{si[group.taglineKey]}</p>
                       {group.packagingNoteKey && (
                         <p className={`mt-1.5 text-xs md:text-sm font-medium ${group.styles.icon}`}>
@@ -1445,16 +1446,16 @@ export default function Details() {
                             contentType: "service",
                           })
                         }
-                        className="group flex items-start justify-between gap-3 px-3 py-3 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/5 transition-all duration-300"
+                        className="group flex items-start justify-between gap-3 px-3 py-3 rounded-xl border border-transparent hover:border-border hover:bg-sand/70 transition-all duration-300"
                         data-testid={`system-link-${sys.id}`}
                       >
                         <span className="min-w-0">
                           <span className="flex items-center gap-2.5 flex-wrap">
-                            <span className="text-sm md:text-base font-medium text-white/90 group-hover:text-white transition-colors">
+                            <span className="text-sm md:text-base font-medium text-foreground group-hover:text-foreground transition-colors">
                               <bdi>{sys.name}</bdi>
                             </span>
                             {note && (
-                              <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] leading-snug font-medium ${group.styles.badge}`}>
+                              <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] leading-snug font-medium ${group.styles.badge}`}>
                                 {note}
                               </span>
                             )}
@@ -1475,8 +1476,8 @@ export default function Details() {
           </div>
 
           {OTHER_GROUPS.length > 0 && (
-            <div className="mt-10 pt-8 border-t border-white/10">
-              <h3 className="text-base font-display font-semibold text-white/55 mb-4">{si.otherSystemsTitle}</h3>
+            <div className="mt-10 pt-8 border-t border-border">
+              <h3 className="text-base font-display font-semibold text-muted-foreground mb-4">{si.otherSystemsTitle}</h3>
               <div className="flex flex-wrap gap-3">
                 {OTHER_GROUPS.map((group) => {
                   const main = group.systems.find((s) => s.isMain) ?? group.systems[0];
@@ -1493,13 +1494,13 @@ export default function Details() {
                           contentType: "service",
                         })
                       }
-                      className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white/65 hover:text-white hover:border-white/25 hover:bg-white/[0.07] transition-all duration-300"
+                      className="group inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:border-bronze hover:bg-sand transition-all duration-300"
                       data-testid={`other-system-link-${main.id}`}
                     >
                       {/* These labels end in "+", which bidi treats as neutral and
                           would move to the wrong end of an RTL line. */}
                       <bdi>{group.shortBrand ?? group.brand}</bdi>
-                      <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 shrink-0 text-muted-foreground group-hover:text-white/70 transition-colors" />
+                      <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" />
                       <span className="sr-only">{si.opensInNewTab}</span>
                     </a>
                   );
@@ -1519,8 +1520,8 @@ export default function Details() {
           className="scroll-mt-32"
         >
           <div className="flex items-center gap-4 mb-10">
-            <div className="h-1 w-12 bg-secondary" />
-            <h2 className="text-4xl md:text-5xl font-display font-bold">
+            <div className="h-px w-12 bg-bronze" />
+            <h2 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-display font-semibold">
               {t.activities.title} <span className="text-secondary">{t.activities.titleHighlight}</span>
             </h2>
           </div>
@@ -1533,7 +1534,7 @@ export default function Details() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.15 }}
-                className="group rounded-2xl overflow-hidden border border-white/10 hover:border-secondary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(124,58,237,0.2)] bg-card"
+                className="group rounded-2xl overflow-hidden border border-border hover:border-bronze transition-all duration-500 hover:shadow-lg bg-card"
                 data-testid={`activity-card-${i}`}
               >
                 <div className="relative overflow-hidden">
@@ -1542,13 +1543,13 @@ export default function Details() {
                     alt={activity.caption}
                     className="w-full object-cover aspect-[16/10] transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
                 <div className="p-5 flex items-start gap-3">
-                  <div className="mt-0.5 shrink-0 w-8 h-8 rounded-full bg-secondary/10 border border-secondary/20 flex items-center justify-center">
+                  <div className="mt-0.5 shrink-0 w-8 h-8 rounded-full bg-sand border border-bronze/40 flex items-center justify-center">
                     <Camera className="w-4 h-4 text-secondary" />
                   </div>
-                  <p className="text-sm font-medium text-white/80 leading-snug">{activity.caption}</p>
+                  <p className="text-sm font-medium text-foreground/90 leading-snug">{activity.caption}</p>
                 </div>
               </motion.div>
             ))}
@@ -1565,12 +1566,12 @@ export default function Details() {
           className="scroll-mt-32"
         >
           <div className="flex items-center gap-4 mb-4">
-            <div className="h-1 w-12 bg-primary" />
-            <h2 className="text-4xl md:text-5xl font-display font-bold">
-              {t.socials.title} <span className="text-primary">{t.socials.titleHighlight}</span>
+            <div className="h-px w-12 bg-bronze" />
+            <h2 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-display font-semibold">
+              {t.socials.title} <span className="text-secondary">{t.socials.titleHighlight}</span>
             </h2>
           </div>
-          <p className="text-lg text-muted-foreground mb-10 pl-16">{t.socials.subtitle}</p>
+          <p className="text-lg text-muted-foreground mb-10 ps-16">{t.socials.subtitle}</p>
 
           <div className={
             t.socials.platforms.length === 1
@@ -1593,51 +1594,39 @@ export default function Details() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  whileHover={{ y: -8, scale: 1.03 }}
-                  className={`group relative flex flex-col gap-6 overflow-hidden cursor-pointer transition-all duration-300 ${
-                    isSingle
-                      ? "w-full max-w-sm p-8 rounded-3xl bg-card border border-white/8"
-                      : "p-6 rounded-2xl bg-card border border-white/8"
+                  whileHover={{ y: -4 }}
+                  className={`surface surface-hover group relative flex flex-col gap-6 overflow-hidden cursor-pointer rounded-2xl ${
+                    isSingle ? "w-full max-w-sm p-8" : "p-6"
                   }`}
                 >
-                  {/* glow blob */}
-                  <div
-                    className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-[80px] opacity-0 group-hover:opacity-25 transition-opacity duration-500"
-                    style={{ backgroundColor: platform.color }}
-                  />
                   {/* large faint bg icon */}
-                  <div className="absolute bottom-4 right-4 opacity-[0.04] group-hover:opacity-[0.07] transition-opacity duration-500">
+                  <div aria-hidden="true" className="absolute bottom-4 end-4 opacity-[0.06] group-hover:opacity-[0.1] transition-opacity duration-500">
                     <Icon className="w-24 h-24" style={{ color: platform.color }} />
                   </div>
-                  {/* top border highlight on hover */}
-                  <div
-                    className="absolute inset-x-0 top-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-t-3xl"
-                    style={{ backgroundColor: platform.color }}
-                  />
 
-                  {/* icon badge */}
+                  {/* icon badge: the platform's own colour stays on its mark;
+                      the words beside it use the site's ink, which is readable. */}
                   <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center border transition-all duration-300 group-hover:scale-110 relative z-10"
+                    className="w-14 h-14 rounded-xl flex items-center justify-center border relative z-10"
                     style={{
-                      backgroundColor: `${platform.color}18`,
+                      backgroundColor: `${platform.color}14`,
                       borderColor: `${platform.color}45`,
-                      boxShadow: `0 0 0 0 ${platform.color}00`,
                     }}
                   >
-                    <Icon className="w-7 h-7" style={{ color: platform.color }} />
+                    <Icon aria-hidden="true" className="w-7 h-7" style={{ color: platform.color }} />
                   </div>
 
                   {/* text */}
                   <div className="flex flex-col gap-1.5 flex-1 relative z-10">
-                    <span className="font-display font-bold text-white text-xl leading-tight">{platform.name}</span>
-                    <span className="text-xs font-mono font-medium tracking-wide" style={{ color: platform.color }}>{platform.handle}</span>
+                    <span className="font-display font-semibold text-foreground text-xl leading-tight">{platform.name}</span>
+                    <span className="text-xs font-mono font-medium tracking-wide text-secondary">{platform.handle}</span>
                     <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{platform.desc}</p>
                   </div>
 
                   {/* CTA */}
-                  <div className="flex items-center gap-2 text-sm font-semibold transition-all duration-300 group-hover:gap-3 relative z-10" style={{ color: platform.color }}>
+                  <div className="flex items-center gap-2 text-sm font-semibold text-primary transition-all duration-300 group-hover:gap-3 relative z-10">
                     <span>{t.socials.followLabel}</span>
-                    <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <ChevronRight aria-hidden="true" className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
                   </div>
                 </motion.a>
               );
@@ -1654,14 +1643,15 @@ export default function Details() {
           viewport={{ once: true, margin: "-100px" }}
           className="scroll-mt-32"
         >
-          <div className="p-8 md:p-12 rounded-3xl bg-gradient-to-br from-card to-background border border-primary/30 relative overflow-hidden shadow-[0_0_50px_rgba(212,158,46,0.1)]">
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiMwMGQ0ZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')]" />
+          <div className="band-champagne p-6 md:p-12 rounded-2xl border border-bronze/40 relative overflow-hidden shadow-lg">
+            <div aria-hidden="true" className="absolute inset-0 bg-grid mask-radial" />
+            <div aria-hidden="true" className="light-trail absolute inset-x-0 top-0" />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12">
               <div>
-                <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
+                <h2 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-display font-semibold mb-4">
                   {t.contact.title} <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">{t.contact.titleHighlight}</span>
+                  <span className="text-secondary">{t.contact.titleHighlight}</span>
                 </h2>
                 <p className="text-lg text-muted-foreground mb-8">{t.contact.desc}</p>
 
@@ -1676,7 +1666,7 @@ export default function Details() {
                         : undefined;
                     const inner = (
                       <>
-                        <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
+                        <div className="w-12 h-12 rounded-full bg-sand flex items-center justify-center border border-bronze/40 shrink-0">
                           <Icon className="w-5 h-5 text-primary" />
                         </div>
                         <span>{text}</span>
@@ -1697,7 +1687,7 @@ export default function Details() {
                             }
                             trackContact(isEmail ? "Email" : "Phone");
                           }}
-                          className="flex items-center gap-4 text-white/80 hover:text-primary transition-colors"
+                          className="flex items-center gap-4 text-foreground/90 hover:text-primary transition-colors"
                           data-testid={`contact-${isEmail ? "email" : "phone"}-${i}`}
                         >
                           {inner}
@@ -1705,7 +1695,7 @@ export default function Details() {
                       );
                     }
                     return (
-                      <div key={i} className="flex items-center gap-4 text-white/80">
+                      <div key={i} className="flex items-center gap-4 text-foreground/90">
                         {inner}
                       </div>
                     );
@@ -1723,7 +1713,7 @@ export default function Details() {
                       contentType: "lead",
                     })
                   }
-                  className="mt-8 inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#25D366] text-white font-semibold transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(37,211,102,0.5)]"
+                  className="mt-8 inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-[#25D366] text-ink font-semibold shadow-sm transition-all duration-300 hover:-translate-y-px hover:shadow-lg"
                   data-testid="whatsapp-contact"
                 >
                   <MessageCircle className="w-5 h-5" />
@@ -1731,7 +1721,7 @@ export default function Details() {
                 </a>
               </div>
 
-              <div className="bg-background/50 p-6 md:p-8 rounded-2xl border border-white/10 backdrop-blur-md">
+              <div className="surface relative self-start p-6 md:p-8 rounded-xl">
                 {submitStatus === "success" ? (
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
@@ -1739,9 +1729,9 @@ export default function Details() {
                     className="flex flex-col items-center justify-center text-center py-12 gap-4"
                   >
                     <div className="w-16 h-16 rounded-full bg-green-500/10 border border-green-500/30 flex items-center justify-center">
-                      <CheckCircle2 className="w-8 h-8 text-green-400" />
+                      <CheckCircle2 className="w-8 h-8 text-green-700" />
                     </div>
-                    <h3 className="text-xl font-display font-bold text-white">{t.contact.form.successTitle}</h3>
+                    <h3 className="text-xl font-display font-semibold text-foreground">{t.contact.form.successTitle}</h3>
                     <p className="text-muted-foreground text-sm max-w-xs">{t.contact.form.successDesc}</p>
                   </motion.div>
                 ) : (
@@ -1749,54 +1739,54 @@ export default function Details() {
                     <input type="text" name="honeypot" style={{ display: "none" }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <label className="text-xs text-white/50 uppercase tracking-wider">{t.contact.form.nameLabel}</label>
+                        <label htmlFor="contact-name" className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t.contact.form.nameLabel}</label>
                         <Input
-                          placeholder={t.contact.form.namePlaceholder}
+                          id="contact-name" placeholder={t.contact.form.namePlaceholder}
                           value={form.name}
                           onChange={handleChange("name")}
-                          className={`bg-card/50 border-white/10 focus:border-primary ${errors.name ? "border-red-500/50" : ""}`}
+                          className={`bg-white border-input focus:border-primary ${errors.name ? "border-red-600" : ""}`}
                         />
-                        {errors.name && <p className="text-xs text-red-400">{errors.name}</p>}
+                        {errors.name && <p className="text-xs text-red-700">{errors.name}</p>}
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs text-white/50 uppercase tracking-wider">{t.contact.form.companyLabel}</label>
+                        <label htmlFor="contact-company" className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t.contact.form.companyLabel}</label>
                         <Input
-                          placeholder={t.contact.form.companyPlaceholder}
+                          id="contact-company" placeholder={t.contact.form.companyPlaceholder}
                           value={form.company}
                           onChange={handleChange("company")}
-                          className="bg-card/50 border-white/10 focus:border-primary"
+                          className="bg-white border-input focus:border-primary"
                         />
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <label className="text-xs text-white/50 uppercase tracking-wider">{t.contact.form.emailLabel}</label>
+                      <label htmlFor="contact-email" className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t.contact.form.emailLabel}</label>
                       <Input
                         type="email"
-                        placeholder={t.contact.form.emailPlaceholder}
+                        id="contact-email" placeholder={t.contact.form.emailPlaceholder}
                         value={form.email}
                         onChange={handleChange("email")}
-                        className={`bg-card/50 border-white/10 focus:border-primary ${errors.email ? "border-red-500/50" : ""}`}
+                        className={`bg-white border-input focus:border-primary ${errors.email ? "border-red-600" : ""}`}
                       />
-                      {errors.email && <p className="text-xs text-red-400">{errors.email}</p>}
+                      {errors.email && <p className="text-xs text-red-700">{errors.email}</p>}
                     </div>
                     <div className="space-y-1">
-                      <label className="text-xs text-white/50 uppercase tracking-wider">{t.contact.form.messageLabel}</label>
+                      <label htmlFor="contact-message" className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t.contact.form.messageLabel}</label>
                       <Textarea
-                        placeholder={t.contact.form.messagePlaceholder}
+                        id="contact-message" placeholder={t.contact.form.messagePlaceholder}
                         rows={5}
                         value={form.message}
                         onChange={handleChange("message")}
-                        className={`bg-card/50 border-white/10 focus:border-primary resize-none ${errors.message ? "border-red-500/50" : ""}`}
+                        className={`bg-white border-input focus:border-primary resize-none ${errors.message ? "border-red-600" : ""}`}
                       />
-                      {errors.message && <p className="text-xs text-red-400">{errors.message}</p>}
+                      {errors.message && <p className="text-xs text-red-700">{errors.message}</p>}
                     </div>
                     {submitStatus === "error" && (
-                      <p className="text-xs text-red-400 text-center">{errorMessage}</p>
+                      <p className="text-xs text-red-700 text-center">{errorMessage}</p>
                     )}
                     <Button
                       type="submit"
                       disabled={submitStatus === "loading"}
-                      className="w-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-background font-display font-bold py-6 text-base transition-all duration-300"
+                      className="btn-primary w-full font-semibold py-6 text-base"
                     >
                       {submitStatus === "loading" ? (
                         <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> {t.contact.form.sendingText}</>

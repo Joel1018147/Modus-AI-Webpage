@@ -531,7 +531,7 @@ export default function Home() {
                 />
                 <figcaption className="flex items-center gap-2 px-1.5 pb-1 pt-2">
                   <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-bronze" />
-                  <span className="eyebrow !text-[0.64rem]">{li.page.breadcrumbCurrent}</span>
+                  <span className="eyebrow !text-[0.7rem]">{li.page.breadcrumbCurrent}</span>
                 </figcaption>
               </figure>
             </motion.div>

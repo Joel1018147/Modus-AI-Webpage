@@ -82,11 +82,22 @@ export default function Launch() {
 
       {/* ── Hero ── */}
       <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 overflow-hidden">
-        {/* The ribbon-cutting photograph used to sit here under a dark wash. In
-            bright mode it is shown whole, in the gallery below; the hero keeps
-            to light and a grid. */}
+        {/* The ribbon-cutting photograph stays as the hero backdrop, as it was;
+            in bright mode it sits under an ivory wash instead of a dark one. */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <img
+            src={ceremonyImageSrc()}
+            alt={li.imageAlt}
+            title={li.imageTitle}
+            width={CEREMONY_IMAGE_W}
+            height={CEREMONY_IMAGE_H}
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+        </div>
         <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[linear-gradient(170deg,#ffffff_0%,#fcfaf7_40%,#f1ede7_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(170deg,rgba(255,255,255,.93)_0%,rgba(252,250,247,.92)_40%,rgba(241,237,231,.95)_100%)]" />
           <div className="aurora aurora-a top-[-20%] end-[-6%] h-[50vw] w-[50vw] max-h-[700px] max-w-[700px]" />
           <div className="absolute inset-0 bg-grid mask-radial" />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />

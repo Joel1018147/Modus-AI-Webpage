@@ -40,18 +40,7 @@ const PAGES = [
 const COPY_ONLY = ["src/data/launch.ts", "src/lib/seo.ts", "src/lib/tiktok.ts", "src/contexts/LanguageContext.tsx", "public/llms.txt", "public/sitemap.xml", "public/robots.txt"];
 
 /* A count that is allowed to drop, and why. Anything not listed here must not. */
-const ALLOWED_DROPS = {
-  "src/pages/launch.tsx": {
-    // The launch page's hero had the ribbon-cutting photograph as a darkened
-    // full-bleed backdrop. In bright mode the same photograph, with the same
-    // alt and title, is shown once, whole, in the gallery on the same page.
-    "src={ceremonyImageSrc()}": 1,
-    "alt={li.imageAlt}": 1,
-    "expr:{li.imageAlt}": 1,
-    "title={li.imageTitle}": 1,
-    "expr:{li.imageTitle}": 1,
-  },
-};
+const ALLOWED_DROPS = {};
 
 const fails = [];
 let checks = 0;

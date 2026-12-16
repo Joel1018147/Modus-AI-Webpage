@@ -429,6 +429,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
       <Navbar />
+      <main id="main">
 
       {/* ── Hero ── */}
       <section className="relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-24">
@@ -869,6 +870,7 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+      </main>
     </div>
   );
 }

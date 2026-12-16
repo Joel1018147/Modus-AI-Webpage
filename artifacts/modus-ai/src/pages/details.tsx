@@ -1081,17 +1081,17 @@ export default function Details() {
       <Navbar />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-grid mask-fade-b" />
 
-      <div className="fixed bottom-8 right-8 z-50">
-        <Link
-          href="/"
-          className="flex items-center gap-2 glass px-4 py-2.5 rounded-lg hover:border-bronze transition-colors duration-300 text-sm font-medium"
-          data-testid="back-to-home"
-        >
-          <ArrowLeft className="w-4 h-4" /> {t.backToHome}
-        </Link>
-      </div>
 
-      <main className="container mx-auto px-4 md:px-8 relative pt-36 max-w-5xl flex flex-col gap-28">
+      <main id="main" className="container mx-auto px-4 md:px-8 relative pt-36 max-w-5xl flex flex-col gap-28">
+        <div className="fixed bottom-8 right-8 z-50">
+          <Link
+            href="/"
+            className="flex items-center gap-2 glass px-4 py-2.5 rounded-lg hover:border-bronze transition-colors duration-300 text-sm font-medium"
+            data-testid="back-to-home"
+          >
+            <ArrowLeft className="w-4 h-4" /> {t.backToHome}
+          </Link>
+        </div>
 
         {/* Page-level H1: every other heading on this page is an h2 section
             heading, so without this the document had no h1 at all. */}

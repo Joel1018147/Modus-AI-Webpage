@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { motion, AnimatePresence } from "framer-motion";
+import { rise, risen, settle } from "@/lib/motion";
+import { Tilt } from "@/components/visual/Tilt";
 import { Link, useLocation } from "wouter";
 import {
   ArrowLeft, CheckCircle2, ChevronRight,
@@ -28,8 +30,10 @@ import { useSeo, breadcrumbSchema, CEREMONY_IMAGE_URL } from "@/lib/seo";
 import { PAGE_META, LAUNCH_I18N, LAUNCH_PATH } from "@/data/launch";
 
 const sectionVariants = {
+  // Whole sections are too tall to tilt: under perspective their far edge
+  // would balloon. They rise flat; the blocks inside them carry the depth.
   hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: settle },
 };
 
 /* The ecosystems we actively sell get a full card in the "Our Systems" grid; the
@@ -1077,7 +1081,7 @@ export default function Details() {
   }, [location]);
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground pb-24">
+    <div className="relative min-h-screen overflow-x-clip text-foreground pb-24">
       <Navbar />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-grid mask-fade-b" />
 
@@ -1108,12 +1112,13 @@ export default function Details() {
           viewport={{ once: true, margin: "-100px" }}
           className="scroll-mt-32"
         >
+          <Tilt max={4} className="mb-12">
           <motion.figure
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={rise(30)}
+            whileInView={risen}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="mb-12 rounded-2xl overflow-hidden border border-bronze/40 bg-card shadow-md hover:shadow-lg transition-shadow duration-500"
+            className="rounded-2xl overflow-hidden border border-bronze/40 bg-card shadow-md hover:shadow-lg transition-shadow duration-500"
           >
             <img
               src={ribbonGovernorImg}
@@ -1133,6 +1138,7 @@ export default function Details() {
               </Link>
             </figcaption>
           </motion.figure>
+          </Tilt>
 
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px w-12 bg-bronze" />
@@ -1182,8 +1188,8 @@ export default function Details() {
             ].map((badge, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.9, rotateY: -18, transformPerspective: 800 }}
+                whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className="flex items-center gap-4 p-5 rounded-2xl bg-card border border-bronze/40 hover:border-bronze transition-colors"
@@ -1226,8 +1232,8 @@ export default function Details() {
               return (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, x: 20, rotateY: -12, transformPerspective: 900 }}
+                  whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
                   className="surface surface-hover flex items-start gap-4 p-6 rounded-xl group"
@@ -1262,8 +1268,8 @@ export default function Details() {
             {t.services.items.map((service, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={rise(20)}
+                whileInView={risen}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className={`surface surface-hover group p-8 rounded-2xl relative overflow-hidden ${t.services.items.length % 2 === 1 && i === t.services.items.length - 1 ? "md:col-span-2" : ""}`}
@@ -1406,8 +1412,8 @@ export default function Details() {
               return (
                 <motion.div
                   key={group.brand}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={rise(30)}
+                  whileInView={risen}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: gi * 0.15 }}
                   className={`rounded-2xl bg-card border border-border shadow-sm p-6 md:p-8 transition-all duration-500 ${group.styles.card} ${isWide ? "lg:col-span-2" : ""}`}
@@ -1530,8 +1536,8 @@ export default function Details() {
             {t.activities.items.map((activity, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={rise(24)}
+                whileInView={risen}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.15 }}
                 className="group rounded-2xl overflow-hidden border border-border hover:border-bronze transition-all duration-500 hover:shadow-lg bg-card"
@@ -1590,8 +1596,8 @@ export default function Details() {
                   href={platform.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={rise(24)}
+                  whileInView={risen}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
                   whileHover={{ y: -4 }}

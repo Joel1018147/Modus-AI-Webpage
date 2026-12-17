@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { motion } from "framer-motion";
+import { rise, risen, settle } from "@/lib/motion";
+import { Tilt } from "@/components/visual/Tilt";
 import { Link } from "wouter";
 import {
   ArrowLeft,
@@ -33,8 +35,8 @@ import {
 } from "@/data/launch";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
+  hidden: rise(30),
+  visible: { ...risen, transition: settle },
 };
 
 export default function Launch() {
@@ -76,7 +78,7 @@ export default function Launch() {
   }, []);
 
   return (
-    <div className="bg-background text-foreground min-h-screen">
+    <div className="text-foreground min-h-screen overflow-x-clip">
       <Navbar />
       <main id="main">
 
@@ -145,8 +147,8 @@ export default function Launch() {
             </p>
 
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={rise(30)}
+              whileInView={risen}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mt-10 rounded-2xl overflow-hidden surface p-2 shadow-xl"
@@ -172,9 +174,10 @@ export default function Launch() {
       {/* ── Featured image ── */}
       <section className="relative z-10 pb-4">
         <div className="container mx-auto px-4 md:px-8">
+          <Tilt max={4}>
           <motion.figure
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={rise(30)}
+            whileInView={risen}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="rounded-2xl overflow-hidden border border-bronze/40 bg-card shadow-2xl m-0"
@@ -193,6 +196,7 @@ export default function Launch() {
               {li.imageCaption}
             </figcaption>
           </motion.figure>
+          </Tilt>
         </div>
       </section>
 
@@ -228,8 +232,8 @@ export default function Launch() {
             {p.highlights.map((item, i) => (
               <motion.li
                 key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={rise(16)}
+                whileInView={risen}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.05 }}
                 className="flex items-start gap-3 p-5 rounded-xl bg-background border border-border"
@@ -249,6 +253,7 @@ export default function Launch() {
             {p.galleryTitle}
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
+            <Tilt>
             <figure className="rounded-2xl overflow-hidden border border-border bg-card m-0">
               <img
                 src={ceremonyImageSrc()}
@@ -264,6 +269,8 @@ export default function Launch() {
                 {li.imageCaption}
               </figcaption>
             </figure>
+            </Tilt>
+            <Tilt>
             <figure className="rounded-2xl overflow-hidden border border-border bg-card m-0">
               <img
                 src={signingImageSrc()}
@@ -277,6 +284,7 @@ export default function Launch() {
                 {li.signingCaption}
               </figcaption>
             </figure>
+            </Tilt>
           </div>
         </div>
       </section>

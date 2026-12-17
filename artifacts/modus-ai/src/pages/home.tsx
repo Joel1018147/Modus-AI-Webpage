@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { motion } from "framer-motion";
+import { rise, risen, settle } from "@/lib/motion";
+import { Tilt } from "@/components/visual/Tilt";
 import { Link } from "wouter";
 import {
   ArrowRight, BarChart3, Brain, Cpu, Globe,
@@ -421,12 +423,12 @@ export default function Home() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 18 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
+    hidden: rise(18),
+    visible: { ...risen, transition: settle },
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="min-h-screen text-foreground overflow-hidden">
       <Navbar />
       <main id="main">
 
@@ -464,10 +466,14 @@ export default function Home() {
               </motion.div>
 
               {/* The headline is never held at opacity 0, so nothing delays
-                  its paint. */}
-              <h1 className="mb-6 flex items-center justify-center font-display text-3xl font-bold leading-tight text-foreground md:text-5xl lg:text-6xl">
+                  its paint: its entrance is transform only. */}
+              <motion.h1
+                initial={{ y: 22, rotateX: 16, scale: 0.97, transformPerspective: 1000 }}
+                animate={{ y: 0, rotateX: 0, scale: 1 }}
+                transition={settle}
+                className="mb-6 flex items-center justify-center font-display text-3xl font-bold leading-tight text-foreground md:text-5xl lg:text-6xl">
                 {heroHeadline}
-              </h1>
+              </motion.h1>
 
               <motion.p
                 variants={itemVariants}
@@ -528,9 +534,10 @@ export default function Home() {
       <section id="official-launch" className="relative z-20 py-20 md:py-28">
         <div className="container mx-auto px-4 md:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <Tilt>
             <motion.figure
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={rise(24)}
+              whileInView={risen}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="surface relative m-0 overflow-hidden rounded-2xl shadow-xl"
@@ -549,10 +556,11 @@ export default function Home() {
                 {li.imageCaption}
               </figcaption>
             </motion.figure>
+            </Tilt>
 
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={rise(24)}
+              whileInView={risen}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
@@ -592,8 +600,8 @@ export default function Home() {
         <div aria-hidden="true" className="light-trail absolute inset-x-0 top-0" />
         <div className="container mx-auto px-4 text-center">
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={rise(20)}
+            whileInView={risen}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="mx-auto max-w-4xl font-display text-2xl font-semibold leading-snug tracking-tight text-foreground md:text-[2.25rem] md:leading-[1.2]"
@@ -602,8 +610,8 @@ export default function Home() {
             <span className="text-secondary">{t.coreMsgSuffix}</span>
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={rise(12)}
+            whileInView={risen}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
             className="mt-8 flex justify-center"
@@ -626,8 +634,8 @@ export default function Home() {
       <section id="explore" className="relative overflow-hidden py-24 md:py-28">
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={rise(20)}
+            whileInView={risen}
             viewport={{ once: true }}
             className="mb-12 max-w-2xl"
           >
@@ -646,8 +654,8 @@ export default function Home() {
               return (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={rise(24)}
+                  whileInView={risen}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.06 }}
                   className={lead ? "col-span-2" : ""}
@@ -693,8 +701,8 @@ export default function Home() {
         <div aria-hidden="true" className="rule-bronze absolute inset-x-0 top-0 opacity-50" />
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={rise(20)}
+            whileInView={risen}
             viewport={{ once: true }}
             className="mb-12 text-center md:mb-16"
           >
@@ -705,8 +713,8 @@ export default function Home() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={rise(30)}
+            whileInView={risen}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="surface group mx-auto max-w-4xl rounded-2xl p-2 shadow-xl"
@@ -755,8 +763,8 @@ export default function Home() {
       <section className="relative py-24 md:py-28">
         <div className="container relative z-10 mx-auto px-4 md:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={rise(20)}
+            whileInView={risen}
             viewport={{ once: true }}
             className="mb-14 max-w-2xl"
           >
@@ -773,8 +781,8 @@ export default function Home() {
               return (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={rise(16)}
+                  whileInView={risen}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                   className={`border-b border-border px-1 py-8 sm:px-6 lg:border-b-0 lg:py-10 ${
@@ -808,8 +816,8 @@ export default function Home() {
             {t.testimonials.map((testimonial, i) => (
               <motion.figure
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={rise(20)}
+                whileInView={risen}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.15 }}
                 className="surface m-0 flex flex-col justify-between rounded-2xl p-8 md:p-10"
@@ -839,8 +847,8 @@ export default function Home() {
           <div aria-hidden="true" className="absolute inset-0 bg-grid mask-radial" />
           <div aria-hidden="true" className="light-trail absolute inset-x-0 top-0" />
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={rise(20)}
+            whileInView={risen}
             viewport={{ once: true }}
             className="relative z-10"
           >

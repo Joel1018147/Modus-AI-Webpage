@@ -1,20 +1,28 @@
 import { useEffect, useRef } from "react";
 
 /**
- * The page's background: a slow field of linked nodes in the brand bronze,
- * with a signal now and then travelling along a link, and a faint reaction to
- * the pointer. It is fixed behind all content, takes no pointer events, and
- * stops drawing while the tab is hidden. Under reduced motion it draws one
- * still frame.
+ * The page's background: a dense network of linked nodes in the brand bronze.
+ * Some nodes are hubs, drawn with a ring and a soft halo. Signals travel
+ * along the links with a short tail and often hop on to the next link, so
+ * data is seen to flow. The pointer joins the network. It is fixed behind all
+ * content, takes no pointer events, and stops drawing while the tab is
+ * hidden. Under reduced motion it draws one still frame.
+ *
+ * Link strength is capped (LINK_ALPHA) so the palest body text stays readable
+ * where a link passes behind it.
  *
  * Plain canvas, no dependency. Nothing here touches React state.
  */
 
-type Node = { x: number; y: number; vx: number; vy: number; r: number };
-type Signal = { a: number; b: number; t: number; speed: number };
+type Node = { x: number; y: number; vx: number; vy: number; r: number; hub: boolean };
+type Signal = { a: number; b: number; t: number; speed: number; hops: number };
 
-const LINK = 168; // px: nodes closer than this are linked
+const LINK = 180; // px: nodes closer than this are linked
+const LINK_ALPHA = 0.38;
+const MAX_NODES = 120;
+const MAX_SIGNALS = 12;
 const BRONZE = "178, 139, 107";
+const COPPER = "140, 94, 60";
 const UMBER = "104, 75, 56";
 
 export function NeuralField() {
@@ -45,13 +53,14 @@ export function NeuralField() {
 
     const seed = () => {
       fit();
-      const count = Math.max(18, Math.min(72, Math.round((w * h) / 24000)));
-      nodes = Array.from({ length: count }, () => ({
+      const count = Math.max(26, Math.min(MAX_NODES, Math.round((w * h) / 11000)));
+      nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22,
-        r: 1 + Math.random() * 1.4,
+        vx: (Math.random() - 0.5) * 0.24,
+        vy: (Math.random() - 0.5) * 0.24,
+        r: 1.3 + Math.random() * 1.5,
+        hub: i % 7 === 0,
       }));
       signals = [];
     };
@@ -69,7 +78,7 @@ export function NeuralField() {
       }
 
       const links: Array<[number, number]> = [];
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.35;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
@@ -78,7 +87,7 @@ export function NeuralField() {
           const dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 > LINK * LINK) continue;
-          const alpha = (1 - Math.sqrt(d2) / LINK) * 0.34;
+          const alpha = (1 - Math.sqrt(d2) / LINK) * LINK_ALPHA;
           ctx.strokeStyle = `rgba(${BRONZE}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -88,42 +97,82 @@ export function NeuralField() {
         }
       }
 
-      // The pointer joins the network: nearby nodes link to it and brighten.
+      // Nodes. The pointer joins the network: nearby nodes link to it and
+      // brighten. A hub carries a halo and a ring.
       for (const n of nodes) {
         const dx = n.x - pointer.x;
         const dy = n.y - pointer.y;
         const d = Math.sqrt(dx * dx + dy * dy);
-        const near = d < 190 ? 1 - d / 190 : 0;
+        const near = d < 200 ? 1 - d / 200 : 0;
         if (near > 0) {
-          ctx.strokeStyle = `rgba(${UMBER}, ${(near * 0.3).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(${COPPER}, ${(near * LINK_ALPHA).toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(pointer.x, pointer.y);
           ctx.stroke();
         }
-        ctx.fillStyle = `rgba(${UMBER}, ${(0.3 + near * 0.45).toFixed(3)})`;
+        if (n.hub) {
+          const halo = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 24);
+          halo.addColorStop(0, `rgba(${BRONZE}, 0.24)`);
+          halo.addColorStop(1, `rgba(${BRONZE}, 0)`);
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = `rgba(${COPPER}, ${(0.3 + near * 0.3).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 7, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = `rgba(${UMBER}, ${(0.45 + near * 0.4).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r + near * 1.2, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.r + (n.hub ? 0.8 : 0) + near * 1.2, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Signals: a bright point crossing one link, then gone.
-      if (links.length && signals.length < 6 && Math.random() < 0.035 * dt) {
+      // Signals: a bright point with a short tail crossing one link. At the
+      // far node it often hops on to another link from that node.
+      if (links.length && signals.length < MAX_SIGNALS && Math.random() < 0.09 * dt) {
         const [a, b] = links[Math.floor(Math.random() * links.length)];
-        signals.push({ a, b, t: 0, speed: 0.012 + Math.random() * 0.012 });
+        signals.push({ a, b, t: 0, speed: 0.014 + Math.random() * 0.012, hops: 3 });
       }
-      signals = signals.filter((s) => s.t <= 1);
+      const next: Signal[] = [];
+      for (const s of signals) {
+        if (s.t <= 1) {
+          next.push(s);
+          continue;
+        }
+        if (s.hops <= 0) continue;
+        const onward = links.filter(([i, j]) => (i === s.b && j !== s.a) || (j === s.b && i !== s.a));
+        if (!onward.length) continue;
+        const [i, j] = onward[Math.floor(Math.random() * onward.length)];
+        next.push({ a: s.b, b: i === s.b ? j : i, t: 0, speed: s.speed, hops: s.hops - 1 });
+      }
+      signals = next;
       for (const s of signals) {
         const a = nodes[s.a];
         const b = nodes[s.b];
         const x = a.x + (b.x - a.x) * s.t;
         const y = a.y + (b.y - a.y) * s.t;
-        const glow = ctx.createRadialGradient(x, y, 0, x, y, 9);
-        glow.addColorStop(0, `rgba(${BRONZE}, 0.85)`);
+        const t0 = Math.max(0, s.t - 0.3);
+        const tx = a.x + (b.x - a.x) * t0;
+        const ty = a.y + (b.y - a.y) * t0;
+        const tail = ctx.createLinearGradient(tx, ty, x, y);
+        tail.addColorStop(0, `rgba(${COPPER}, 0)`);
+        tail.addColorStop(1, `rgba(${COPPER}, 0.75)`);
+        ctx.strokeStyle = tail;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, 10);
+        glow.addColorStop(0, `rgba(${COPPER}, 0.9)`);
+        glow.addColorStop(0.35, `rgba(${BRONZE}, 0.5)`);
         glow.addColorStop(1, `rgba(${BRONZE}, 0)`);
         ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(x, y, 9, 0, Math.PI * 2);
+        ctx.arc(x, y, 10, 0, Math.PI * 2);
         ctx.fill();
         s.t += s.speed * dt;
       }

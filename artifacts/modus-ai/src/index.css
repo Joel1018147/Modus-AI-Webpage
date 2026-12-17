@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@100..112,600..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Serif:opsz,wght@8..144,700..800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -113,7 +113,7 @@
   --secondary-foreground: 36 45% 97.8%;
 
   --muted: 36 26% 92.5%;             /* #F1EDE7 */
-  --muted-foreground: 32 7.5% 39%;   /* #6B645C */
+  --muted-foreground: 32 7.5% 32%;   /* #58524B: holds 4.5:1 over a link of the live background */
 
   --accent: 36 26% 92.5%;
   --accent-foreground: 36 6.5% 15.1%;
@@ -131,7 +131,7 @@
   --chart-5: 4 62% 40%;
 
   --app-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --app-font-display: 'Archivo', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --app-font-display: 'Roboto Serif', Georgia, 'Times New Roman', serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
   --radius: 0.75rem;
@@ -364,27 +364,29 @@
   .band {
     background: linear-gradient(180deg, rgba(252, 250, 247, 0) 0%, rgba(241, 237, 231, .78) 50%, rgba(252, 250, 247, 0) 100%);
   }
-  /* The live background (NeuralField.tsx): fixed behind every page. A fine
-     grid under the nodes, fading toward the edges. */
+  /* The live background (NeuralField.tsx): fixed behind every page. Warm
+     champagne light in two corners, a circuit grid with a dot at every
+     crossing, and the network drawn over both. */
   .neural-field {
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, .9), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 100% 100%, rgba(233, 222, 209, .55), transparent 70%);
+      radial-gradient(ellipse 55% 45% at 0% 12%, rgba(214, 178, 140, .16), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 100% 88%, rgba(214, 178, 140, .16), transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, .9), transparent 70%);
   }
   .neural-field::before {
     content: "";
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(104, 75, 56, .045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(104, 75, 56, .045) 1px, transparent 1px);
+      radial-gradient(circle, rgba(104, 75, 56, .3) 1.1px, transparent 1.7px),
+      linear-gradient(rgba(104, 75, 56, .07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(104, 75, 56, .07) 1px, transparent 1px);
     background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 20%, transparent 100%);
-    mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 20%, transparent 100%);
+    background-position: -27.5px -27.5px, 0 0, 0 0;
   }
   .neural-field canvas {
     position: absolute;
@@ -532,26 +534,16 @@
   }
 }
 
-/* ── Display type: Archivo, heavy and slightly expanded ──
-   Unlayered on purpose, so it holds over the weight utilities already on the
-   headings (font-semibold, font-bold). */
+/* ── Display type: Roboto Serif, heavy ──
+   A thick serif that answers the MODUS wordmark. Unlayered on purpose, so it
+   holds over the weight utilities already on the headings (font-semibold,
+   font-bold). */
 h3, h4, h5, h6, .font-display {
   font-weight: 700;
 }
-/* Only headings are expanded: table headers, labels and numerals that borrow
-   the display face keep their width. */
-h3, h4, h5, h6 {
-  font-stretch: 104%;
-}
 h1, h2, h1.font-display, h2.font-display {
   font-weight: 800;
-  letter-spacing: -0.03em;
-}
-/* The expanded width needs room: from tablet up only. */
-@media (min-width: 768px) {
-  h1, h2, h1.font-display, h2.font-display {
-    font-stretch: 108%;
-  }
+  letter-spacing: -0.02em;
 }
 /* Chinese, Arabic and Thai headings fall back to faces with no 800: keep them
    at a real bold, not a synthesised one. */

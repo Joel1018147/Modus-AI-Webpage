@@ -98,7 +98,7 @@ export default function Launch() {
           />
         </div>
         <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(252,250,247,0.84)_0%,rgba(252,250,247,0.9)_55%,#fcfaf7_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(252,250,247,0.92)_0%,rgba(252,250,247,0.95)_55%,#fcfaf7_100%)] md:bg-[linear-gradient(180deg,rgba(252,250,247,0.84)_0%,rgba(252,250,247,0.9)_55%,#fcfaf7_100%)]" />
           <div className="absolute inset-0 bg-grid mask-radial" />
         </div>
 

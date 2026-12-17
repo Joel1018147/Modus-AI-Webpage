@@ -559,6 +559,9 @@ h1, h2, h3, h4, h5, h6, .font-display {
   -webkit-text-stroke: 0.35px currentColor;
   letter-spacing: 0.015em;
 }
+.index-num {
+  letter-spacing: .08em; /* its own wider spacing, kept */
+}
 :root:is(:lang(vn), :lang(vi), :lang(cn), :lang(zh), :lang(th), :lang(ar)) :is(.text-muted-foreground, .index-num) {
   font-weight: 600;
   -webkit-text-stroke: 0;

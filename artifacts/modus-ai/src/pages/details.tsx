@@ -1792,7 +1792,7 @@ export default function Details() {
                     <Button
                       type="submit"
                       disabled={submitStatus === "loading"}
-                      className="btn-primary w-full font-semibold py-6 text-base"
+                      className="btn btn-primary w-full font-semibold py-6 text-base"
                     >
                       {submitStatus === "loading" ? (
                         <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> {t.contact.form.sendingText}</>

@@ -28,7 +28,7 @@ export function useButtonRipple() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onDown = (e: PointerEvent) => {
-      if (reduce.matches) return;
+      if (reduce.matches || e.button !== 0) return;
       const target = e.target as Element | null;
       const btn = target?.closest?.(".btn") as HTMLElement | null;
       if (!btn || btn.hasAttribute("disabled")) return;

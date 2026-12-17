@@ -34,13 +34,17 @@ export function NeuralField() {
     let last = 0;
     const pointer = { x: -9999, y: -9999 };
 
-    const seed = () => {
+    const fit = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const seed = () => {
+      fit();
       const count = Math.max(18, Math.min(72, Math.round((w * h) / 24000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
@@ -143,8 +147,12 @@ export function NeuralField() {
       raf = requestAnimationFrame(frame);
     };
 
+    // A phone fires resize whenever its address bar shows or hides. Only a
+    // change of width lays the field out afresh; a change of height keeps
+    // every node where it is.
     const onResize = () => {
-      seed();
+      if (window.innerWidth === w) fit();
+      else seed();
       start();
     };
     const onVisibility = () => {
@@ -156,6 +164,7 @@ export function NeuralField() {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
     };
+    // The pointer has left the page: let go of it.
     const onLeave = () => {
       pointer.x = -9999;
       pointer.y = -9999;
@@ -165,7 +174,8 @@ export function NeuralField() {
     start();
     window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onPointer, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    window.addEventListener("blur", onLeave);
     document.addEventListener("visibilitychange", onVisibility);
     reduce.addEventListener("change", start);
 
@@ -173,7 +183,8 @@ export function NeuralField() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointer);
-      document.removeEventListener("pointerleave", onLeave);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("blur", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
       reduce.removeEventListener("change", start);
     };

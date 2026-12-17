@@ -253,7 +253,7 @@ export default function Launch() {
             {p.galleryTitle}
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <Tilt>
+            <Tilt className="grid">
             <figure className="rounded-2xl overflow-hidden border border-border bg-card m-0">
               <img
                 src={ceremonyImageSrc()}
@@ -270,7 +270,7 @@ export default function Launch() {
               </figcaption>
             </figure>
             </Tilt>
-            <Tilt>
+            <Tilt className="grid">
             <figure className="rounded-2xl overflow-hidden border border-border bg-card m-0">
               <img
                 src={signingImageSrc()}

@@ -397,13 +397,26 @@
      keeps it readable while the photograph stays strong toward the edges.
      On a phone the text covers the whole width, so the wash stays as heavy
      as Run 564 set it and the photograph is left as it is. */
+  .hero-photo {
+    filter: brightness(1.1) saturate(1.12);
+  }
   .hero-wash {
-    background: linear-gradient(180deg, rgba(252, 250, 247, .92) 0%, rgba(252, 250, 247, .95) 55%, #fcfaf7 100%);
+    background: linear-gradient(180deg, rgba(252, 250, 247, .8) 0%, rgba(252, 250, 247, .84) 60%, #fcfaf7 100%);
   }
   .hero-halo { display: none; }
+  /* Below 1280 px there is no halo: the one coloured line in the launch hero
+     carries its own soft ivory glow, so the lighter wash does not cost it
+     its contrast. */
+  @media (max-width: 1279.98px) {
+    .hero-accent-line {
+      border-radius: 999px;
+      background: rgba(252, 250, 247, .7);
+      box-shadow: 0 0 28px 22px rgba(252, 250, 247, .7);
+    }
+  }
   @media (min-width: 768px) {
     .hero-wash {
-      background: linear-gradient(180deg, rgba(252, 250, 247, .84) 0%, rgba(252, 250, 247, .9) 55%, #fcfaf7 100%);
+      background: linear-gradient(180deg, rgba(252, 250, 247, .72) 0%, rgba(252, 250, 247, .78) 60%, #fcfaf7 100%);
     }
   }
   /* Wide screens only: below 1280 px the headline runs over the photograph's

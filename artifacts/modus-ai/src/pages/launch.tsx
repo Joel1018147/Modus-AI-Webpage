@@ -140,7 +140,7 @@ export default function Launch() {
             <h1 className="text-3xl md:text-5xl lg:text-[3.5rem] font-display font-semibold leading-[1.1] text-foreground mb-5">
               {p.title}
             </h1>
-            <p className="text-primary text-lg md:text-xl font-semibold mb-5">
+            <p className="hero-accent-line text-primary text-lg md:text-xl font-semibold mb-5">
               {p.subtitle}
             </p>
             <p className="text-foreground text-lg font-medium leading-relaxed max-w-3xl mx-auto">

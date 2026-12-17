@@ -202,7 +202,7 @@ export function GlobeField() {
       const py = (q: Vec) => cy - (q[1] * P) / (CAMERA - q[2]);
       const strength = phone ? 0.5 : 0.82;
 
-      // A soft shadow under the globe and a halo around it.
+      // A halo around the globe.
       const halo = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.5);
       halo.addColorStop(0, `rgba(${BRIGHT}, ${0.2 * strength})`);
       halo.addColorStop(1, `rgba(${BRIGHT}, 0)`);
@@ -408,6 +408,8 @@ export function GlobeField() {
         leanY = 0;
         lastY = window.scrollY;
         draw(0);
+      } else {
+        draw(1); // paint at once: sizing the canvas has just cleared it
       }
       raf = requestAnimationFrame(frame);
     };

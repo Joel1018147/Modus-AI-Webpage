@@ -420,7 +420,7 @@
       background: radial-gradient(ellipse 56% 52% at 50% 52%, rgba(252, 250, 247, .88) 0%, rgba(252, 250, 247, .8) 60%, rgba(252, 250, 247, 0) 100%);
     }
     .hero-halo-top {
-      background: radial-gradient(ellipse 52% 30% at 50% 30%, rgba(252, 250, 247, .88) 0%, rgba(252, 250, 247, .8) 60%, rgba(252, 250, 247, 0) 100%);
+      background: radial-gradient(ellipse 64% 40% at 50% 30%, rgba(252, 250, 247, .95) 0%, rgba(252, 250, 247, .92) 62%, rgba(252, 250, 247, 0) 100%);
     }
   }
   .band-champagne {
@@ -524,6 +524,10 @@
    headings (font-semibold, font-bold). */
 h3, h4, h5, h6, .font-display {
   font-weight: 700;
+}
+/* Only headings are expanded: table headers, labels and numerals that borrow
+   the display face keep their width. */
+h3, h4, h5, h6 {
   font-stretch: 104%;
 }
 h1, h2, h1.font-display, h2.font-display {
@@ -535,4 +539,10 @@ h1, h2, h1.font-display, h2.font-display {
   h1, h2, h1.font-display, h2.font-display {
     font-stretch: 108%;
   }
+}
+/* Chinese, Arabic and Thai headings fall back to faces with no 800: keep them
+   at a real bold, not a synthesised one. */
+:is(:lang(cn), :lang(zh), :lang(ar), :lang(th)) :is(h1, h2) {
+  font-weight: 700;
+  letter-spacing: normal;
 }

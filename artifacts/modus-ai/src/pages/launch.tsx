@@ -108,7 +108,7 @@ export default function Launch() {
         <div className="container relative z-10 mx-auto px-4 md:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="inline-flex items-center gap-2 text-sm font-medium text-foreground flex-wrap rounded-full bg-background/90 px-3 py-1.5 -ml-3">
+            <ol className="inline-flex items-center gap-2 text-sm font-medium text-foreground flex-wrap rounded-full bg-background/90 px-3 py-1.5 -ms-3">
               <li>
                 <Link
                   href="/"

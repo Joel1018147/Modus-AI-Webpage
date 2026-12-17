@@ -74,9 +74,9 @@
   --color-sidebar-accent-border: var(--sidebar-accent-border);
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
-  /* Brand palette, by name. `bronze` and `champagne` are DECORATION ONLY:
-     bronze on ivory is 2.9:1, so it never carries text. Text accents are
-     `primary` (deep brown, 7.6:1) and `secondary` (copper, 5.3:1). */
+  /* Brand palette, by name. `bronze` and `champagne` are DECORATION ONLY: the
+     bright orange on ivory is 3.25:1, so it never carries text. Text accents are
+     `primary` (the logo colour, 7.1:1) and `secondary` (a lighter step, 5.9:1). */
   --color-ivory: #fcfaf7;
   --color-sand: #f1ede7;
   --color-champagne: #f6e3d5;
@@ -143,7 +143,7 @@
 
   --chart-1: 20 100% 30%;
   --chart-2: 22 68% 50%;
-  --chart-3: 33 35% 86.7%;
+  --chart-3: 22 67% 90%;
   --chart-4: 36 6.5% 15.1%;
   --chart-5: 4 62% 40%;
 
@@ -254,11 +254,11 @@
   .btn-primary {
     color: #fcfaf7;
     background: linear-gradient(180deg, #ad3d06 0%, #993300 55%, #842b00 100%);
-    border: 1px solid #523a2b;
+    border: 1px solid #7a2800;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(41, 39, 36, .10), 0 10px 24px -12px rgba(153, 51, 0, .55);
   }
   .btn-primary:hover {
-    background: linear-gradient(180deg, #6d4f3a 0%, #5d4232 55%, #4f382a 100%);
+    background: linear-gradient(180deg, #b8430a 0%, #a33803 55%, #8f2f00 100%);
     transform: translateY(-1px);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 2px 4px rgba(41, 39, 36, .10), 0 16px 30px -14px rgba(153, 51, 0, .6);
   }

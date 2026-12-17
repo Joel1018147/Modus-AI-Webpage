@@ -1,6 +1,7 @@
 /**
  * Land outline of the Earth as a bit mask: 240 columns by 120 rows, 1.5 degrees
- * a cell, row 0 at the north pole, column 0 at 180 degrees west. Bit set = land.
+ * a cell, row 0 at the north pole, column 0 at 180 degrees west. Cell i (row *
+ * 240 + column) is bit (i & 7), lowest bit first, of byte (i >> 3). Set = land.
  * Built from Natural Earth 1:110m land (public domain) via world-atlas.
  * Antarctica is left out.
  */

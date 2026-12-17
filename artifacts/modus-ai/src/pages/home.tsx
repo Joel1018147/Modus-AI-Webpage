@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
-import { IntelligenceCore } from "@/components/visual/IntelligenceCore";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -432,49 +431,64 @@ export default function Home() {
       <main id="main">
 
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-24">
-        {/* Light: white to ivory to champagne, three slow washes, and a grid
-            that fades out toward the edges. */}
-        <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[linear-gradient(160deg,#ffffff_0%,#fcfaf7_38%,#f1ede7_78%,#e9ded1_100%)]" />
-          <div className="aurora aurora-a top-[-12%] end-[-8%] h-[58vw] w-[58vw] max-h-[820px] max-w-[820px]" />
-          <div className="aurora aurora-b top-[18%] start-[-12%] h-[46vw] w-[46vw] max-h-[640px] max-w-[640px]" />
-          <div className="aurora aurora-c bottom-[-18%] end-[18%] h-[40vw] w-[40vw] max-h-[560px] max-w-[560px]" />
-          <div className="absolute inset-0 bg-grid mask-radial" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
+      <section className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden pt-28 pb-16">
+        {/* The launch photograph fills the hero, as it did before the bright
+            redesign, under an ivory wash in place of the dark one. */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src={launchFeatureImageSrc()}
+            alt={li.signingAlt}
+            title={li.imageTitle}
+            width={LAUNCH_FEATURE_IMAGE_W}
+            height={LAUNCH_FEATURE_IMAGE_H}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-left-top"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(252,250,247,0.84)_0%,rgba(252,250,247,0.9)_55%,#fcfaf7_100%)]"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-grid mask-radial" />
         </div>
 
-        <div className="container relative z-10 mx-auto px-4 md:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
-            <motion.div variants={containerVariants} initial="hidden" animate="visible" className="max-w-2xl">
-              <motion.div variants={itemVariants} className="mb-6 flex items-start gap-3">
-                <Award aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-secondary" />
+        <div className="container relative z-10 mx-auto flex flex-col items-center px-4 text-center md:px-8">
+            <motion.div variants={containerVariants} initial="hidden" animate="visible" className="max-w-4xl">
+              <motion.div
+                variants={itemVariants}
+                className="mb-6 inline-flex items-center gap-2 rounded-full border border-bronze/60 bg-ivory px-4 py-1.5"
+              >
+                <Award aria-hidden="true" className="h-4 w-4 shrink-0 text-secondary" />
                 <span className="eyebrow">{t.badge}</span>
               </motion.div>
 
-              {/* The headline is the page's largest paint: it is never held at
-                  opacity 0, so nothing delays it. */}
-              <h1 className="mb-6 font-display text-[2rem] font-semibold leading-[1.12] text-foreground sm:text-[2.5rem] lg:text-[2.75rem] xl:text-[3.25rem] xl:leading-[1.08]">
+              {/* The headline is never held at opacity 0, so nothing delays
+                  its paint. */}
+              <h1 className="mb-6 flex items-center justify-center font-display text-3xl font-bold leading-tight text-foreground md:text-5xl lg:text-6xl">
                 {heroHeadline}
               </h1>
 
               <motion.p
                 variants={itemVariants}
-                className="mb-8 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg"
+                className="mx-auto mb-8 max-w-3xl text-base font-medium leading-relaxed text-foreground md:text-lg"
               >
                 {li.heroSubheadline}
               </motion.p>
 
-              <motion.ul variants={itemVariants} className="mb-10 grid gap-3">
+              <motion.ul
+                variants={itemVariants}
+                className="mb-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
+              >
                 {li.heroTrust.map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-sm font-medium text-foreground md:text-base">
-                    <CheckCircle2 aria-hidden="true" className="h-5 w-5 shrink-0 text-secondary" />
+                  <li key={i} className="inline-flex items-center gap-2 text-sm font-medium text-foreground md:text-base">
+                    <CheckCircle2 aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
               </motion.ul>
 
-              <motion.div variants={itemVariants} className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <motion.div variants={itemVariants} className="flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Link
                   href="/details"
                   onClick={() =>
@@ -507,35 +521,6 @@ export default function Home() {
                 </Link>
               </motion.div>
             </motion.div>
-
-            {/* The intelligence structure, with the launch photograph set into
-                a pane of glass in front of it. */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
-              className="relative mx-auto aspect-square w-full max-w-[420px] sm:max-w-[520px] lg:max-w-[600px]"
-            >
-              <IntelligenceCore className="absolute inset-0 h-full w-full" />
-              <figure className="glass absolute bottom-[2%] start-0 m-0 w-[54%] rounded-xl p-1.5 sm:w-[46%]">
-                <img
-                  src={launchFeatureImageSrc()}
-                  alt={li.signingAlt}
-                  title={li.imageTitle}
-                  width={LAUNCH_FEATURE_IMAGE_W}
-                  height={LAUNCH_FEATURE_IMAGE_H}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="aspect-[16/10] w-full rounded-lg object-cover"
-                />
-                <figcaption className="flex items-center gap-2 px-1.5 pb-1 pt-2">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-bronze" />
-                  <span className="eyebrow !text-[0.7rem]">{li.page.breadcrumbCurrent}</span>
-                </figcaption>
-              </figure>
-            </motion.div>
-          </div>
         </div>
       </section>
 
@@ -548,7 +533,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="surface relative m-0 overflow-hidden rounded-2xl p-2 shadow-xl"
+              className="surface relative m-0 overflow-hidden rounded-2xl shadow-xl"
             >
               <img
                 src={launchFeatureImageSrc()}
@@ -558,9 +543,9 @@ export default function Home() {
                 height={LAUNCH_FEATURE_IMAGE_H}
                 loading="lazy"
                 decoding="async"
-                className="h-auto w-full rounded-xl object-cover"
+                className="h-auto w-full object-cover"
               />
-              <figcaption className="px-3 pb-2 pt-3 text-xs text-muted-foreground md:text-sm">
+              <figcaption className="border-t border-border px-4 py-3 text-xs text-muted-foreground md:text-sm">
                 {li.imageCaption}
               </figcaption>
             </motion.figure>

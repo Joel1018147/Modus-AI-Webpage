@@ -92,21 +92,20 @@ export default function Launch() {
             width={CEREMONY_IMAGE_W}
             height={CEREMONY_IMAGE_H}
             loading="eager"
+            fetchPriority="high"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
         </div>
         <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[linear-gradient(170deg,rgba(255,255,255,.93)_0%,rgba(252,250,247,.92)_40%,rgba(241,237,231,.95)_100%)]" />
-          <div className="aurora aurora-a top-[-20%] end-[-6%] h-[50vw] w-[50vw] max-h-[700px] max-w-[700px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(252,250,247,0.84)_0%,rgba(252,250,247,0.9)_55%,#fcfaf7_100%)]" />
           <div className="absolute inset-0 bg-grid mask-radial" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
         </div>
 
         <div className="container relative z-10 mx-auto px-4 md:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-sm text-muted-foreground flex-wrap">
+            <ol className="flex items-center gap-2 text-sm font-medium text-foreground flex-wrap">
               <li>
                 <Link
                   href="/"
@@ -131,17 +130,17 @@ export default function Launch() {
             variants={fadeUp}
             className="max-w-4xl mx-auto text-center"
           >
-            <div className="mb-6 inline-flex items-center gap-2 eyebrow">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-bronze/60 bg-ivory px-4 py-1.5 eyebrow">
               <Award className="w-4 h-4" />
               {p.breadcrumbCurrent}
             </div>
             <h1 className="text-3xl md:text-5xl lg:text-[3.5rem] font-display font-semibold leading-[1.1] text-foreground mb-5">
               {p.title}
             </h1>
-            <p className="text-secondary text-lg md:text-xl font-medium mb-5">
+            <p className="text-primary text-lg md:text-xl font-semibold mb-5">
               {p.subtitle}
             </p>
-            <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mx-auto">
+            <p className="text-foreground text-lg font-medium leading-relaxed max-w-3xl mx-auto">
               {p.intro}
             </p>
 

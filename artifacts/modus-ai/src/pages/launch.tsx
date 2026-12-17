@@ -96,7 +96,7 @@ export default function Launch() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="hero-photo absolute inset-0 h-full w-full object-cover object-center"
+            className="hero-photo absolute inset-0 h-full w-full object-cover object-left md:object-center"
           />
         </div>
         <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">

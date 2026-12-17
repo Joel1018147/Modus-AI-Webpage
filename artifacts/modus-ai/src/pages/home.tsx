@@ -446,7 +446,7 @@ export default function Home() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="hero-photo absolute inset-0 h-full w-full object-cover object-left-top"
+            className="hero-photo absolute inset-0 h-full w-full object-cover object-right-top md:object-left-top"
           />
           <div
             aria-hidden="true"

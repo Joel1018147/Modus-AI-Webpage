@@ -13,7 +13,7 @@ import Details from "@/pages/details";
 import Launch from "@/pages/launch";
 import { LAUNCH_PATH } from "@/data/launch";
 import { Footer } from "@/components/layout/Footer";
-import { NeuralField } from "@/components/visual/NeuralField";
+import { GlobeField } from "@/components/visual/GlobeField";
 import { useButtonRipple } from "@/lib/motion";
 
 const queryClient = new QueryClient();
@@ -46,7 +46,7 @@ function App() {
           {/* Every animation on the site honours the visitor's reduced-motion setting. */}
           <MotionConfig reducedMotion="user">
           {/* The live background: behind every page, never in the way. */}
-          <NeuralField />
+          <GlobeField />
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <Router />
             {/* One footer for every route. It carries the legal identity of the

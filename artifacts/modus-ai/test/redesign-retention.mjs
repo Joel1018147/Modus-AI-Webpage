@@ -127,10 +127,12 @@ for (const file of SOURCES) {
   for (const [re, what] of BANNED) ok(!re.test(src), `${file}: ${what} (${re}) is still in the source`);
 }
 
-/* The brief's palette is the stylesheet's palette. */
+/* The palette is the stylesheet's palette. Run 570 (Joel, 17 Dec 2026): the
+   brown and bronze of Run 562 are replaced by the MODUS logo colour, so
+   champagne, bronze and umber now hold the logo-derived values. */
 {
   const css = now("src/index.css").toLowerCase();
-  for (const [name, hex] of Object.entries({ ivory: "#fcfaf7", sand: "#f1ede7", champagne: "#e9ded1", bronze: "#b28b6b", umber: "#684b38", ink: "#292724" })) {
+  for (const [name, hex] of Object.entries({ ivory: "#fcfaf7", sand: "#f1ede7", champagne: "#f6e3d5", bronze: "#d6702a", umber: "#993300", ink: "#292724" })) {
     ok(css.includes(`--color-${name}: ${hex};`), `src/index.css: --color-${name} is not ${hex}`);
   }
   ok(/prefers-reduced-motion:\s*reduce/.test(css), "src/index.css: no reduced-motion rule");

@@ -1675,7 +1675,7 @@ export default function Details() {
                         <div className="w-12 h-12 rounded-full bg-sand flex items-center justify-center border border-bronze/40 shrink-0">
                           <Icon className="w-5 h-5 text-primary" />
                         </div>
-                        <span>{text}</span>
+                        <span className="[overflow-wrap:anywhere]">{text}</span>
                       </>
                     );
                     if (href) {

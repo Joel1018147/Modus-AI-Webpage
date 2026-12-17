@@ -1,7 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Serif:opsz,wght@8..144,700..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
+
+/* Cyber Copix (Afkari Studio), the files Joel supplied. They carry A-Z, a-z,
+   0-9 and basic punctuation only; anything else falls back to Inter. */
+@font-face {
+  font-family: 'Cyber Copix';
+  src: url('/fonts/CyberCopix-Regular.otf') format('opentype');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cyber Copix';
+  src: url('/fonts/CyberCopix-Bold.otf') format('opentype');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -62,9 +79,9 @@
      `primary` (deep brown, 7.6:1) and `secondary` (copper, 5.3:1). */
   --color-ivory: #fcfaf7;
   --color-sand: #f1ede7;
-  --color-champagne: #e9ded1;
-  --color-bronze: #b28b6b;
-  --color-umber: #684b38;
+  --color-champagne: #f6e3d5;
+  --color-bronze: #d6702a;
+  --color-umber: #993300;
   --color-ink: #292724;
 
   --font-sans: var(--app-font-sans);
@@ -96,24 +113,24 @@
   --sidebar: 36 26% 92.5%;
   --sidebar-foreground: 36 6.5% 15.1%;
   --sidebar-border: 32 24% 86%;
-  --sidebar-primary: 24 30% 31.4%;
+  --sidebar-primary: 20 100% 30%;
   --sidebar-primary-foreground: 36 45% 97.8%;
   --sidebar-accent: 36 26% 92.5%;
   --sidebar-accent-foreground: 36 6.5% 15.1%;
-  --sidebar-ring: 27 32% 56%;
+  --sidebar-ring: 22 68% 50%;
 
   --popover: 40 60% 99.4%;
   --popover-foreground: 36 6.5% 15.1%;
   --popover-border: 32 24% 86%;
 
-  --primary: 24 30% 31.4%;           /* #684B38 deep brown */
+  --primary: 20 100% 30%;            /* #993300: the MODUS logo colour */
   --primary-foreground: 36 45% 97.8%;
 
-  --secondary: 26 40% 39.2%;         /* #8C5E3C copper: the text-safe bronze */
+  --secondary: 20 93% 35%;           /* #AD3D06: a lighter step of the logo colour, still text-safe */
   --secondary-foreground: 36 45% 97.8%;
 
   --muted: 36 26% 92.5%;             /* #F1EDE7 */
-  --muted-foreground: 32 7.5% 32%;   /* #58524B: 4.5:1 over a single link of the live background */
+  --muted-foreground: 32 7.5% 32%;   /* #58524B */
 
   --accent: 36 26% 92.5%;
   --accent-foreground: 36 6.5% 15.1%;
@@ -122,29 +139,29 @@
   --destructive-foreground: 36 45% 97.8%;
 
   --input: 32 22% 82%;
-  --ring: 27 32% 56%;                /* #B28B6B bronze */
+  --ring: 22 68% 50%;                /* #D6702A: the bright orange */
 
-  --chart-1: 24 30% 31.4%;
-  --chart-2: 27 32% 56%;
+  --chart-1: 20 100% 30%;
+  --chart-2: 22 68% 50%;
   --chart-3: 33 35% 86.7%;
   --chart-4: 36 6.5% 15.1%;
   --chart-5: 4 62% 40%;
 
-  --app-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --app-font-display: 'Roboto Serif', Georgia, 'Times New Roman', serif;
+  --app-font-sans: 'Cyber Copix', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --app-font-display: 'Cyber Copix', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --app-font-serif: Georgia, serif;
-  --app-font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --app-font-mono: 'Cyber Copix', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius: 0.75rem;
 
   /* One light source (above, slightly left); every shadow is tinted umber. */
-  --shadow-2xs: 0 1px 1px hsl(24 30% 20% / 0.04);
-  --shadow-xs: 0 1px 2px hsl(24 30% 20% / 0.05);
-  --shadow-sm: 0 1px 2px hsl(24 30% 20% / 0.05), 0 2px 6px -2px hsl(24 30% 20% / 0.05);
-  --shadow: 0 1px 2px hsl(24 30% 20% / 0.05), 0 4px 12px -4px hsl(24 30% 20% / 0.07);
-  --shadow-md: 0 1px 2px hsl(24 30% 20% / 0.05), 0 8px 20px -8px hsl(24 30% 20% / 0.10);
-  --shadow-lg: 0 1px 2px hsl(24 30% 20% / 0.05), 0 16px 36px -14px hsl(24 30% 20% / 0.14);
-  --shadow-xl: 0 2px 4px hsl(24 30% 20% / 0.05), 0 28px 60px -22px hsl(24 30% 20% / 0.18);
-  --shadow-2xl: 0 2px 4px hsl(24 30% 20% / 0.05), 0 40px 80px -28px hsl(24 30% 20% / 0.22);
+  --shadow-2xs: 0 1px 1px hsl(20 60% 16% / 0.04);
+  --shadow-xs: 0 1px 2px hsl(20 60% 16% / 0.05);
+  --shadow-sm: 0 1px 2px hsl(20 60% 16% / 0.05), 0 2px 6px -2px hsl(20 60% 16% / 0.05);
+  --shadow: 0 1px 2px hsl(20 60% 16% / 0.05), 0 4px 12px -4px hsl(20 60% 16% / 0.07);
+  --shadow-md: 0 1px 2px hsl(20 60% 16% / 0.05), 0 8px 20px -8px hsl(20 60% 16% / 0.10);
+  --shadow-lg: 0 1px 2px hsl(20 60% 16% / 0.05), 0 16px 36px -14px hsl(20 60% 16% / 0.14);
+  --shadow-xl: 0 2px 4px hsl(20 60% 16% / 0.05), 0 28px 60px -22px hsl(20 60% 16% / 0.18);
+  --shadow-2xl: 0 2px 4px hsl(20 60% 16% / 0.05), 0 40px 80px -28px hsl(20 60% 16% / 0.22);
 
   --tracking-normal: 0em;
   --spacing: 0.25rem;
@@ -183,11 +200,11 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: #e9ded1;
+    background: #f6e3d5;
     color: #292724;
   }
   :focus-visible {
-    outline: 2px solid #684b38;
+    outline: 2px solid #993300;
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -210,7 +227,7 @@
     z-index: -1;
     border-radius: 9999px;
     pointer-events: none;
-    background: radial-gradient(circle, rgba(233, 222, 209, .55) 0%, rgba(178, 139, 107, .28) 45%, rgba(178, 139, 107, 0) 70%);
+    background: radial-gradient(circle, rgba(246, 227, 213, .55) 0%, rgba(214, 112, 42, .28) 45%, rgba(214, 112, 42, 0) 70%);
     transform: scale(0);
     animation: btn-ripple .65s cubic-bezier(.16, 1, .3, 1) forwards;
   }
@@ -236,14 +253,14 @@
 
   .btn-primary {
     color: #fcfaf7;
-    background: linear-gradient(180deg, #76573f 0%, #684b38 55%, #5a4030 100%);
+    background: linear-gradient(180deg, #ad3d06 0%, #993300 55%, #842b00 100%);
     border: 1px solid #523a2b;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(41, 39, 36, .10), 0 10px 24px -12px rgba(104, 75, 56, .55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(41, 39, 36, .10), 0 10px 24px -12px rgba(153, 51, 0, .55);
   }
   .btn-primary:hover {
     background: linear-gradient(180deg, #6d4f3a 0%, #5d4232 55%, #4f382a 100%);
     transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 2px 4px rgba(41, 39, 36, .10), 0 16px 30px -14px rgba(104, 75, 56, .6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 2px 4px rgba(41, 39, 36, .10), 0 16px 30px -14px rgba(153, 51, 0, .6);
   }
   .btn-primary:active { transform: translateY(1px) scale(.97); }
   .btn-primary:disabled { opacity: .6; transform: none; cursor: not-allowed; }
@@ -251,27 +268,27 @@
   .btn-glass {
     color: #292724;
     background: rgba(255, 255, 255, .62);
-    border: 1px solid rgba(104, 75, 56, .22);
+    border: 1px solid rgba(153, 51, 0, .22);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(41, 39, 36, .04);
     -webkit-backdrop-filter: blur(10px) saturate(1.2);
     backdrop-filter: blur(10px) saturate(1.2);
   }
   .btn-glass:hover {
     background: rgba(255, 255, 255, .9);
-    border-color: rgba(104, 75, 56, .45);
+    border-color: rgba(153, 51, 0, .45);
     transform: translateY(-1px);
   }
   .btn-glass:active { transform: translateY(1px) scale(.97); }
 
   .btn-outline {
-    color: #684b38;
+    color: #993300;
     background: transparent;
-    border: 1px solid rgba(104, 75, 56, .5);
+    border: 1px solid rgba(153, 51, 0, .5);
   }
   .btn-outline:hover {
     color: #fcfaf7;
-    background: #684b38;
-    border-color: #684b38;
+    background: #993300;
+    border-color: #993300;
   }
 
   /* ── Surfaces ── */
@@ -284,14 +301,14 @@
     transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
   }
   .surface-hover:hover {
-    border-color: rgba(178, 139, 107, .7);
+    border-color: rgba(214, 112, 42, .7);
     box-shadow: var(--shadow-lg);
   }
   /* Glass: a translucent pane with a lit top edge. Used sparingly — the
      navigation bar, and one plate in the hero. */
   .glass {
     background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(252, 250, 247, .62));
-    border: 1px solid rgba(104, 75, 56, .14);
+    border: 1px solid rgba(153, 51, 0, .14);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), var(--shadow-md);
     -webkit-backdrop-filter: blur(18px) saturate(1.35);
     backdrop-filter: blur(18px) saturate(1.35);
@@ -320,14 +337,14 @@
   /* ── Technology texture ── */
   .bg-grid {
     background-image:
-      linear-gradient(rgba(104, 75, 56, .07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(104, 75, 56, .07) 1px, transparent 1px);
+      linear-gradient(rgba(153, 51, 0, .07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(153, 51, 0, .07) 1px, transparent 1px);
     background-size: 56px 56px;
   }
   .bg-grid-fine {
     background-image:
-      linear-gradient(rgba(104, 75, 56, .05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(104, 75, 56, .05) 1px, transparent 1px);
+      linear-gradient(rgba(153, 51, 0, .05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(153, 51, 0, .05) 1px, transparent 1px);
     background-size: 28px 28px;
   }
   .mask-radial {
@@ -341,14 +358,14 @@
   /* A hairline that fades at both ends, in bronze. */
   .rule-bronze {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(178, 139, 107, .7) 20%, rgba(178, 139, 107, .7) 80%, transparent);
+    background: linear-gradient(90deg, transparent, rgba(214, 112, 42, .7) 20%, rgba(214, 112, 42, .7) 80%, transparent);
   }
   /* A bronze light trail: a short highlight travelling along a hairline. */
   .light-trail {
     position: relative;
     height: 1px;
     overflow: hidden;
-    background: rgba(178, 139, 107, .28);
+    background: rgba(214, 112, 42, .28);
   }
   .light-trail::after {
     content: "";
@@ -357,38 +374,22 @@
     bottom: 0;
     left: 0;
     width: 22%;
-    background: linear-gradient(90deg, transparent, #b28b6b 60%, #e9ded1);
+    background: linear-gradient(90deg, transparent, #d6702a 60%, #f6e3d5);
     animation: trail 7s cubic-bezier(.4, 0, .2, 1) infinite;
   }
-  /* Translucent, so the neural field behind the page reads through it. */
+  /* Translucent, so the globe behind the page reads through it. */
   .band {
     background: linear-gradient(180deg, rgba(252, 250, 247, 0) 0%, rgba(241, 237, 231, .78) 50%, rgba(252, 250, 247, 0) 100%);
   }
-  /* The live background (NeuralField.tsx): fixed behind every page. Warm
-     champagne light in two corners, a circuit grid with a dot at every
-     crossing, and the network drawn over both. */
-  .neural-field {
+  /* The page background (GlobeField.tsx): a globe fixed behind every page. */
+  .globe-field {
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(ellipse 55% 45% at 0% 12%, rgba(214, 178, 140, .16), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 100% 88%, rgba(214, 178, 140, .16), transparent 70%),
-      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, .9), transparent 70%);
+    background: radial-gradient(ellipse 90% 70% at 50% 40%, #ffffff 0%, #fcfaf7 60%, #f8efe7 100%);
   }
-  .neural-field::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(circle, rgba(104, 75, 56, .2) 1.1px, transparent 1.7px),
-      linear-gradient(rgba(104, 75, 56, .07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(104, 75, 56, .07) 1px, transparent 1px);
-    background-size: 56px 56px;
-    background-position: -27.5px -27.5px, 0 0, 0 0;
-  }
-  .neural-field canvas {
+  .globe-field canvas {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -441,7 +442,7 @@
   .band-champagne {
     background:
       radial-gradient(ellipse 60% 90% at 85% 0%, rgba(255, 255, 255, .9), transparent 60%),
-      linear-gradient(135deg, #fcfaf7 0%, #f1ede7 45%, #e9ded1 100%);
+      linear-gradient(135deg, #fcfaf7 0%, #f1ede7 45%, #f6e3d5 100%);
   }
 
   /* Soft, slow gradient lighting behind the hero. */
@@ -452,7 +453,7 @@
     will-change: transform;
   }
   .aurora-a {
-    background: radial-gradient(circle, rgba(233, 222, 209, .95), rgba(233, 222, 209, 0) 70%);
+    background: radial-gradient(circle, rgba(246, 227, 213, .95), rgba(246, 227, 213, 0) 70%);
     animation: drift-a 22s ease-in-out infinite;
   }
   .aurora-b {
@@ -460,7 +461,7 @@
     animation: drift-b 28s ease-in-out infinite;
   }
   .aurora-c {
-    background: radial-gradient(circle, rgba(178, 139, 107, .22), rgba(178, 139, 107, 0) 70%);
+    background: radial-gradient(circle, rgba(214, 112, 42, .22), rgba(214, 112, 42, 0) 70%);
     animation: drift-a 34s ease-in-out infinite reverse;
   }
 }
@@ -534,20 +535,18 @@
   }
 }
 
-/* ── Display type: Roboto Serif, heavy ──
-   A thick serif that answers the MODUS wordmark. Unlayered on purpose, so it
-   holds over the weight utilities already on the headings (font-semibold,
-   font-bold). */
-h3, h4, h5, h6, .font-display {
+/* ── Display type: Cyber Copix Bold ──
+   Unlayered on purpose, so it holds over the weight utilities already on the
+   headings. The face is wide, so headings carry no negative tracking. */
+h1, h2, h3, h4, h5, h6, .font-display {
   font-weight: 700;
+  letter-spacing: 0;
 }
-h1, h2, h1.font-display, h2.font-display {
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-/* Chinese, Arabic and Thai headings fall back to faces with no 800: keep them
-   at a real bold, not a synthesised one. */
-:is(:lang(cn), :lang(zh), :lang(ar), :lang(th)) :is(h1, h2) {
-  font-weight: 700;
-  letter-spacing: normal;
+/* Cyber Copix has no accented letters, so a Vietnamese word would mix two
+   faces letter by letter. Vietnamese, Chinese, Thai and Arabic use Inter and
+   the system faces throughout. */
+:root:is(:lang(vn), :lang(vi), :lang(cn), :lang(zh), :lang(th), :lang(ar)) {
+  --app-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --app-font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --app-font-mono: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }

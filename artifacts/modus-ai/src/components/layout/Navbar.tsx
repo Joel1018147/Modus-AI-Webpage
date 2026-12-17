@@ -234,7 +234,7 @@ export function Navbar() {
                 key={link.hash}
                 href={`/details#${link.hash}`}
                 onClick={(e) => handleNavClick(e, link.hash)}
-                className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 hover:bg-umber/[0.06] hover:text-foreground transition-colors duration-200"
+                className="whitespace-nowrap rounded-lg px-1.5 py-2 text-xs min-[1536px]:px-3 min-[1536px]:text-sm font-medium text-foreground/75 hover:bg-umber/[0.06] hover:text-foreground transition-colors duration-200"
                 data-testid={`nav-link-${link.hash}`}
               >
                 {link.label}
@@ -242,7 +242,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden xl:flex items-center gap-3">
+          <div className="hidden xl:flex shrink-0 items-center gap-3">
             <LangDropdown lang={lang} setLang={setLang} langOpen={langOpen} setLangOpen={setLangOpen} />
             <a
               href="/details#get-started"

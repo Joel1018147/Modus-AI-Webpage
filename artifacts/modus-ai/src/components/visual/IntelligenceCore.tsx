@@ -164,7 +164,7 @@ export function IntelligenceCore({ className }: { className?: string }) {
           spin * 0.35 + tiltX,
         );
         const a = 0.1 + depth(p.z) * 0.28;
-        ctx.fillStyle = `rgba(178,139,107,${a})`;
+        ctx.fillStyle = `rgba(214, 112, 42,${a})`;
         ctx.beginPath();
         ctx.arc(p.sx, p.sy, d.size * p.k, 0, Math.PI * 2);
         ctx.fill();
@@ -177,8 +177,8 @@ export function IntelligenceCore({ className }: { className?: string }) {
           if (z >= 0 !== front) continue;
           const d = depth(z);
           ctx.strokeStyle = front
-            ? `rgba(122,86,60,${0.16 + d * 0.3})`
-            : `rgba(178,139,107,${0.1 + d * 0.22})`;
+            ? `rgba(153, 51, 0,${0.16 + d * 0.3})`
+            : `rgba(214, 112, 42,${0.1 + d * 0.22})`;
           ctx.lineWidth = front ? 0.9 : 0.7;
           ctx.beginPath();
           ctx.moveTo(a.sx, a.sy);
@@ -196,15 +196,15 @@ export function IntelligenceCore({ className }: { className?: string }) {
           const hub = satellite || i % 8 === 0;
           const r = (hub ? 2.5 : 1.45) * p.k * (size / 560);
           if (hub) {
-            ctx.strokeStyle = `rgba(178,139,107,${0.18 + d * 0.42})`;
+            ctx.strokeStyle = `rgba(214, 112, 42,${0.18 + d * 0.42})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.arc(p.sx, p.sy, r * 2.5, 0, Math.PI * 2);
             ctx.stroke();
           }
           ctx.fillStyle = front
-            ? `rgba(104,75,56,${0.45 + d * 0.5})`
-            : `rgba(150,112,84,${0.25 + d * 0.4})`;
+            ? `rgba(153, 51, 0,${0.45 + d * 0.5})`
+            : `rgba(190, 80, 16,${0.25 + d * 0.4})`;
           ctx.beginPath();
           ctx.arc(p.sx, p.sy, Math.max(0.6, r), 0, Math.PI * 2);
           ctx.fill();
@@ -226,8 +226,8 @@ export function IntelligenceCore({ className }: { className?: string }) {
           const ty = from.sy + (to.sy - from.sy) * t0;
           const strength = (front ? 0.95 : 0.5) * Math.sin(Math.PI * Math.min(1, t));
           const grad = ctx.createLinearGradient(tx, ty, hx, hy);
-          grad.addColorStop(0, "rgba(178,139,107,0)");
-          grad.addColorStop(1, `rgba(176,112,58,${strength})`);
+          grad.addColorStop(0, "rgba(214, 112, 42,0)");
+          grad.addColorStop(1, `rgba(214, 112, 42,${strength})`);
           ctx.strokeStyle = grad;
           ctx.lineWidth = 1.7;
           ctx.lineCap = "round";
@@ -235,7 +235,7 @@ export function IntelligenceCore({ className }: { className?: string }) {
           ctx.moveTo(tx, ty);
           ctx.lineTo(hx, hy);
           ctx.stroke();
-          ctx.fillStyle = `rgba(140,94,60,${strength})`;
+          ctx.fillStyle = `rgba(173, 61, 6,${strength})`;
           ctx.beginPath();
           ctx.arc(hx, hy, 2.1 * (size / 560) + 0.6, 0, Math.PI * 2);
           ctx.fill();
@@ -259,8 +259,8 @@ export function IntelligenceCore({ className }: { className?: string }) {
           if (z >= 0 === front) {
             const d = depth(z);
             ctx.strokeStyle = front
-              ? `rgba(140,100,70,${0.35 + d * 0.5})`
-              : `rgba(178,139,107,${0.18 + d * 0.3})`;
+              ? `rgba(173, 61, 6,${0.35 + d * 0.5})`
+              : `rgba(214, 112, 42,${0.18 + d * 0.3})`;
             ctx.lineWidth = front ? 1.5 : 1;
             ctx.beginPath();
             ctx.moveTo(prev.sx, prev.sy);
@@ -284,8 +284,8 @@ export function IntelligenceCore({ className }: { className?: string }) {
       /* 3 — the core: a glass sphere lit from the upper left */
       const cr = R * 0.36;
       const shadow = ctx.createRadialGradient(cx, cy + cr * 1.5, 0, cx, cy + cr * 1.5, cr * 1.5);
-      shadow.addColorStop(0, "rgba(104,75,56,0.16)");
-      shadow.addColorStop(1, "rgba(104,75,56,0)");
+      shadow.addColorStop(0, "rgba(153, 51, 0,0.16)");
+      shadow.addColorStop(1, "rgba(153, 51, 0,0)");
       ctx.save();
       ctx.translate(0, cy + cr * 1.5);
       ctx.scale(1, 0.28);
@@ -299,9 +299,9 @@ export function IntelligenceCore({ className }: { className?: string }) {
       const body = ctx.createRadialGradient(cx - cr * 0.38, cy - cr * 0.42, cr * 0.04, cx, cy, cr);
       body.addColorStop(0, "#ffffff");
       body.addColorStop(0.22, "#f8f1e8");
-      body.addColorStop(0.58, "#dfc8b0");
-      body.addColorStop(0.86, "#b28b6b");
-      body.addColorStop(1, "#84603f");
+      body.addColorStop(0.58, "#f0c4a2");
+      body.addColorStop(0.86, "#d6702a");
+      body.addColorStop(1, "#993300");
       ctx.fillStyle = body;
       ctx.beginPath();
       ctx.arc(cx, cy, cr, 0, Math.PI * 2);
@@ -323,7 +323,7 @@ export function IntelligenceCore({ className }: { className?: string }) {
       ctx.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
       ctx.restore();
 
-      ctx.strokeStyle = "rgba(104,75,56,0.28)";
+      ctx.strokeStyle = "rgba(153, 51, 0,0.28)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx, cy, cr, 0, Math.PI * 2);

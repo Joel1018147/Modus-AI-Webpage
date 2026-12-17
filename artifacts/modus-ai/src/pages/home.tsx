@@ -446,17 +446,18 @@ export default function Home() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-left-top"
+            className="hero-photo absolute inset-0 h-full w-full object-cover object-left-top"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(252,250,247,0.92)_0%,rgba(252,250,247,0.95)_55%,#fcfaf7_100%)] md:bg-[linear-gradient(180deg,rgba(252,250,247,0.84)_0%,rgba(252,250,247,0.9)_55%,#fcfaf7_100%)]"
+            className="hero-wash absolute inset-0"
           />
+          <div aria-hidden="true" className="hero-halo absolute inset-0" />
           <div aria-hidden="true" className="absolute inset-0 bg-grid mask-radial" />
         </div>
 
         <div className="container relative z-10 mx-auto flex flex-col items-center px-4 text-center md:px-8">
-            <motion.div variants={containerVariants} initial="hidden" animate="visible" className="max-w-4xl">
+            <motion.div variants={containerVariants} initial="hidden" animate="visible" className="max-w-5xl">
               <motion.div
                 variants={itemVariants}
                 className="mb-6 inline-flex items-center gap-2 rounded-full border border-bronze/60 bg-ivory px-4 py-1.5"

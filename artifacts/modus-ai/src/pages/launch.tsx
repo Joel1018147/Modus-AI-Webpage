@@ -96,18 +96,19 @@ export default function Launch() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="hero-photo absolute inset-0 h-full w-full object-cover object-center"
           />
         </div>
         <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(252,250,247,0.92)_0%,rgba(252,250,247,0.95)_55%,#fcfaf7_100%)] md:bg-[linear-gradient(180deg,rgba(252,250,247,0.84)_0%,rgba(252,250,247,0.9)_55%,#fcfaf7_100%)]" />
+          <div className="hero-wash absolute inset-0" />
+          <div className="hero-halo hero-halo-top absolute inset-0" />
           <div className="absolute inset-0 bg-grid mask-radial" />
         </div>
 
         <div className="container relative z-10 mx-auto px-4 md:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-sm font-medium text-foreground flex-wrap">
+            <ol className="inline-flex items-center gap-2 text-sm font-medium text-foreground flex-wrap rounded-full bg-background/90 px-3 py-1.5 -ml-3">
               <li>
                 <Link
                   href="/"

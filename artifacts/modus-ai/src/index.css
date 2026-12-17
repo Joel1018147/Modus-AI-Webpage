@@ -395,8 +395,8 @@
   /* ── The hero photograph ──
      Brightened, under a light ivory wash; a soft halo behind the centred text
      keeps it readable while the photograph stays strong toward the edges.
-     On a phone the text covers the whole width, so the wash stays as heavy
-     as Run 564 set it and the photograph is left as it is. */
+     Below 1280 px the text covers most of the width, so there is no halo and
+     the wash stays heavier than on wide screens (Run 567 lightened it). */
   .hero-photo {
     filter: brightness(1.1) saturate(1.12);
   }
@@ -419,8 +419,8 @@
       background: linear-gradient(180deg, rgba(252, 250, 247, .72) 0%, rgba(252, 250, 247, .78) 60%, #fcfaf7 100%);
     }
   }
-  /* Wide screens only: below 1280 px the headline runs over the photograph's
-     own caption, so the wash stays as Runs 563 and 564 set it. */
+  /* Wide screens: the lightest wash, with a halo behind the centred text.
+     Below 1280 px the headline runs over the photograph's own caption. */
   @media (min-width: 1280px) {
     .hero-photo {
       filter: brightness(1.12) saturate(1.15);

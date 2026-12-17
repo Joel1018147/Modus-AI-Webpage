@@ -3,19 +3,14 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
-/* Cyber Copix (Afkari Studio), the files Joel supplied. They carry A-Z, a-z,
-   0-9 and basic punctuation only; anything else falls back to Inter. */
+/* Natoena, the file Joel supplied (Run 572). One weight: the browser
+   thickens it for 600 and above. It carries Latin letters, figures, common
+   punctuation and Western accents; long dashes, the middle dot, the
+   copyright signs, the arrow and Vietnamese letters fall back to Inter. */
 @font-face {
-  font-family: 'Cyber Copix';
-  src: url('/fonts/CyberCopix-Regular.otf') format('opentype');
+  font-family: 'Natoena';
+  src: url('/fonts/Natoena-Regular.otf') format('opentype');
   font-weight: 100 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Cyber Copix';
-  src: url('/fonts/CyberCopix-Bold.otf') format('opentype');
-  font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
@@ -130,7 +125,7 @@
   --secondary-foreground: 36 45% 97.8%;
 
   --muted: 36 26% 92.5%;             /* #F1EDE7 */
-  --muted-foreground: 32 7.5% 32%;   /* #58524B */
+  --muted-foreground: 32 8% 22%;     /* #3D3934: darker for small explanatory text (Run 572) */
 
   --accent: 36 26% 92.5%;
   --accent-foreground: 36 6.5% 15.1%;
@@ -147,10 +142,10 @@
   --chart-4: 36 6.5% 15.1%;
   --chart-5: 4 62% 40%;
 
-  --app-font-sans: 'Cyber Copix', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --app-font-display: 'Cyber Copix', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --app-font-sans: 'Natoena', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --app-font-display: 'Natoena', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --app-font-serif: Georgia, serif;
-  --app-font-mono: 'Cyber Copix', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --app-font-mono: 'Natoena', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius: 0.75rem;
 
   /* One light source (above, slightly left); every shadow is tinted umber. */
@@ -535,18 +530,37 @@
   }
 }
 
-/* ── Display type: Cyber Copix Bold ──
+/* ── Display type: Natoena, thickened ──
    Unlayered on purpose, so it holds over the weight utilities already on the
-   headings. The face is wide, so headings carry no negative tracking. */
+   headings. The face is narrow and has one weight, so headings carry no
+   negative tracking. */
 h1, h2, h3, h4, h5, h6, .font-display {
   font-weight: 700;
   letter-spacing: 0;
 }
-/* Cyber Copix has no accented letters, so a Vietnamese word would mix two
+/* Natoena has no Vietnamese letters, so a Vietnamese word would mix two
    faces letter by letter. Vietnamese, Chinese, Thai and Arabic use Inter and
    the system faces throughout. */
 :root:is(:lang(vn), :lang(vi), :lang(cn), :lang(zh), :lang(th), :lang(ar)) {
   --app-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --app-font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --app-font-mono: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Small explanatory text: darker (the muted token above) and thicker, for
+   easier reading (Joel, Run 572). Natoena has one weight, and the browser's
+   made-up bold closes up its narrow letters (m reads as a), so the extra
+   thickness is a thin outline in the text's own colour, with a little more
+   space between letters. Unlayered on purpose, so it holds over the weight
+   utilities. Languages that use Inter get Inter's real 600 instead. */
+.text-muted-foreground,
+.index-num {
+  font-weight: 500;
+  -webkit-text-stroke: 0.35px currentColor;
+  letter-spacing: 0.015em;
+}
+:root:is(:lang(vn), :lang(vi), :lang(cn), :lang(zh), :lang(th), :lang(ar)) :is(.text-muted-foreground, .index-num) {
+  font-weight: 600;
+  -webkit-text-stroke: 0;
+  letter-spacing: normal;
 }

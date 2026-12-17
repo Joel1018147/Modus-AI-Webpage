@@ -113,7 +113,7 @@
   --secondary-foreground: 36 45% 97.8%;
 
   --muted: 36 26% 92.5%;             /* #F1EDE7 */
-  --muted-foreground: 32 7.5% 32%;   /* #58524B: holds 4.5:1 over a link of the live background */
+  --muted-foreground: 32 7.5% 32%;   /* #58524B: 4.5:1 over a single link of the live background */
 
   --accent: 36 26% 92.5%;
   --accent-foreground: 36 6.5% 15.1%;
@@ -382,7 +382,7 @@
     position: absolute;
     inset: 0;
     background-image:
-      radial-gradient(circle, rgba(104, 75, 56, .3) 1.1px, transparent 1.7px),
+      radial-gradient(circle, rgba(104, 75, 56, .2) 1.1px, transparent 1.7px),
       linear-gradient(rgba(104, 75, 56, .07) 1px, transparent 1px),
       linear-gradient(90deg, rgba(104, 75, 56, .07) 1px, transparent 1px);
     background-size: 56px 56px;
